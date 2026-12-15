@@ -65,7 +65,7 @@ The JS heap and the ArrayBuffers the grid adds while it mounts, plus all of the 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="results/latest/charts/sort-1m-dark.svg">
-  <img src="results/latest/charts/sort-1m-light.svg" width="760" alt="Sorting 1,000,000 rows: click to sorted rows painted (lower is better). String column, ascending: MUI X Data Grid 5,116 ms, AG Grid 3,613 ms, TanStack Table 4,839 ms, Infinite Table 1,961 ms; String column, descending: MUI X Data Grid 5,237 ms, AG Grid 3,533 ms, TanStack Table 4,853 ms, Infinite Table 827 ms; Number column, ascending: MUI X Data Grid 2,508 ms, AG Grid 3,078 ms, TanStack Table 4,116 ms, Infinite Table 679 ms; Number column, descending: MUI X Data Grid 3,380 ms, AG Grid 3,213 ms, TanStack Table 4,027 ms, Infinite Table 714 ms.">
+  <img src="results/latest/charts/sort-1m-light.svg" width="760" alt="Sorting 1,000,000 rows: click to rows painted (lower is better). String column, ascending: MUI X Data Grid 5,116 ms, AG Grid 3,613 ms, TanStack Table 4,839 ms, Infinite Table 1,961 ms; String column, descending: MUI X Data Grid 5,237 ms, AG Grid 3,533 ms, TanStack Table 4,853 ms, Infinite Table 827 ms; Number column, ascending: MUI X Data Grid 2,508 ms, AG Grid 3,078 ms, TanStack Table 4,116 ms, Infinite Table 679 ms; Number column, descending: MUI X Data Grid 3,380 ms, AG Grid 3,213 ms, TanStack Table 4,027 ms, Infinite Table 714 ms.">
 </picture>
 
 The string column is lowercase a-z text, sorted in an `en-US` browser. The grids do not compare strings the same way - see [String sorting](#string-sorting).
@@ -159,66 +159,131 @@ Every metric of every scenario, with standard deviations and confidence interval
 
 Every set of versions measured so far, newest first, with a row for each grid. All the values are times in ms, except memory, in MB - lower is better. Memory is the JS heap + ArrayBuffers + WebAssembly memory - for the older runs, which measured only the JS heap, it is the JS heap. Runs measured on different machines can't be compared in absolute terms (hosted runners don't all have the same CPU) - compare how the grids relate within a run. The branch of a run has the code, the lockfile and the full results of that run.
 
-| Run | Grid | Mount 1M | Sort string 1M | Sort number 1M | Memory 1M | Vertical scroll work 1M | Horizontal scroll work 1M | Update sorted 1M | Feed lag sorted 1M |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-14<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 7763 64-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-12.1.1_mui-9.19.0_ag-grid-37.0.0_tanstack-9.3.1) | Infinite Table 12.1.1 | 565 | 1,961 | 679 | 90.7 | 2,188 | 632 | 659 | 1,220 |
-|  | MUI X Data Grid 9.19.0 | 808 | 5,116 | 2,508 | 145 | 1,842 | 970 | 3,310 | 6,219 |
-|  | AG Grid 37.0.0 | 743 | 3,613 | 3,078 | 202 | 2,270 | 942 | 4,243 | 4,967 |
-|  | TanStack Table 9.3.1 | 775 | 4,839 | 4,116 | 302 | 1,225 | 510 | 5,437 | 7,307 |
-| 2026-12-10<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-12.1.0_mui-9.19.0_ag-grid-37.0.0_tanstack-9.3.1) | Infinite Table 12.1.0 | 475 | 1,695 | 529 | 90.7 | 1,678 | 491 | 506 | 795 |
-|  | MUI X Data Grid 9.19.0 | 667 | 4,290 | 2,130 | 145 | 1,502 | 735 | 2,368 | 3,241 |
-|  | AG Grid 37.0.0 | 618 | 3,445 | 2,924 | 202 | 1,806 | 749 | 3,793 | 7,681 |
-|  | TanStack Table 9.3.1 | 655 | 4,660 | 3,891 | 302 | 941 | 404 | 5,012 | 5,905 |
-| 2026-12-10<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-12.0.0_mui-9.19.0_ag-grid-37.0.0_tanstack-9.3.1) | Infinite Table 12.0.0 | 546 | 1,823 | 595 | 90.7 | 1,777 | 523 | 538 | 742 |
-|  | MUI X Data Grid 9.19.0 | 790 | 4,463 | 2,307 | 145 | 1,544 | 765 | 2,502 | 3,512 |
-|  | AG Grid 37.0.0 | 723 | 3,812 | 3,147 | 202 | 1,951 | 779 | 4,179 | 8,452 |
-|  | TanStack Table 9.3.1 | 763 | 4,931 | 4,149 | 302 | 1,043 | 408 | 4,889 | 6,487 |
-| 2026-12-08<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V45 96-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-12.0.0_mui-9.19.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 12.0.0 | 360 | 1,221 | 502 | 90.7 | 1,549 | 380 | 420 | 487 |
-|  | MUI X Data Grid 9.19.0 | 528 | 3,031 | 1,937 | 145 | 1,270 | 570 | 2,052 | 2,976 |
-|  | AG Grid 36.3.0 | 619 | 2,801 | 2,639 | 213 | 1,617 | 480 | 3,571 | 5,784 |
-|  | TanStack Table 9.3.1 | 487 | 3,481 | 3,708 | 287 | 862 | 318 | 4,143 | 3,700 |
-| 2026-12-04<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-11.1.0_mui-9.19.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 11.1.0 | 447 | 1,365 | 505 | 90.6 | 1,322 | 408 | 508 | 738 |
-|  | MUI X Data Grid 9.19.0 | 678 | 3,495 | 1,751 | 145 | 1,122 | 566 | 2,090 | 2,437 |
-|  | AG Grid 36.3.0 | 723 | 3,097 | 2,821 | 213 | 1,552 | 408 | 4,161 | 8,256 |
-|  | TanStack Table 9.3.1 | 598 | 4,121 | 3,144 | 287 | 766 | 292 | 4,173 | 4,626 |
-| 2026-12-03<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-11.1.0_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 11.1.0 | 433 | 1,301 | 516 | 90.6 | 1,395 | 526 | 484 | 783 |
-|  | MUI X Data Grid 9.18.0 | 614 | 3,147 | 1,867 | 150 | 1,150 | 819 | 1,986 | 2,188 |
-|  | AG Grid 36.3.0 | 712 | 2,965 | 2,880 | 213 | 1,601 | 566 | 3,484 | 7,337 |
-|  | TanStack Table 9.3.1 | 582 | 3,792 | 3,218 | 287 | 798 | 456 | 3,565 | 4,767 |
-| 2026-12-02<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-11.0.3_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 11.0.3 | 555 | 1,549 | 577 | 90.6 | 1,496 | 456 | 536 | 976 |
-|  | MUI X Data Grid 9.18.0 | 660 | 4,234 | 2,436 | 150 | 1,260 | 674 | 2,307 | 3,522 |
-|  | AG Grid 36.3.0 | 746 | 3,607 | 3,560 | 213 | 1,664 | 495 | 4,280 | 4,943 |
-|  | TanStack Table 9.3.1 | 611 | 4,673 | 4,051 | 287 | 851 | 354 | 4,363 | 5,758 |
-| 2026-12-01<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-11.0.2_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 11.0.2 | 433 | 1,377 | 506 | 90.6 | 1,446 | 437 | 555 | 864 |
-|  | MUI X Data Grid 9.18.0 | 624 | 3,558 | 1,917 | 150 | 1,232 | 613 | 2,393 | 2,518 |
-|  | AG Grid 36.3.0 | 727 | 3,239 | 2,847 | 213 | 1,659 | 449 | 4,219 | 8,174 |
-|  | TanStack Table 9.3.1 | 584 | 4,125 | 3,268 | 287 | 844 | 321 | 4,517 | 4,789 |
-| 2026-11-27<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-11.0.1_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 11.0.1 | 487 | 1,637 | 531 | 90.7 | 1,660 | 475 | 484 | 625 |
-|  | MUI X Data Grid 9.18.0 | 638 | 4,380 | 2,092 | 150 | 1,451 | 719 | 2,247 | 2,744 |
-|  | AG Grid 36.3.0 | 814 | 3,476 | 2,890 | 213 | 1,881 | 563 | 3,747 | 7,546 |
-|  | TanStack Table 9.3.1 | 666 | 4,561 | 3,784 | 287 | 947 | 392 | 4,504 | 5,200 |
-| 2026-11-26<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-11.0.0_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 11.0.0 | 519 | 1,813 | 534 | 90.7 | 1,738 | 513 | 494 | 839 |
-|  | MUI X Data Grid 9.18.0 | 648 | 4,435 | 2,315 | 150 | 1,534 | 776 | 2,401 | 3,156 |
-|  | AG Grid 36.3.0 | 796 | 3,544 | 3,024 | 213 | 2,036 | 597 | 3,964 | 8,186 |
-|  | TanStack Table 9.3.1 | 657 | 4,704 | 3,948 | 287 | 992 | 432 | 4,754 | 5,627 |
-| 2026-11-25<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-10.2.1_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 10.2.1 | 484 | 1,363 | 514 | 90.7 | 1,355 | 443 | 505 | 610 |
-|  | MUI X Data Grid 9.18.0 | 636 | 3,458 | 1,853 | 150 | 1,160 | 673 | 2,118 | 2,741 |
-|  | AG Grid 36.3.0 | 747 | 3,138 | 2,982 | 213 | 1,558 | 499 | 4,169 | 8,370 |
-|  | TanStack Table 9.3.1 | 598 | 4,115 | 3,340 | 287 | 782 | 369 | 4,162 | 5,029 |
-| 2026-11-17<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-10.2.0_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 10.2.0 | 504 | 1,443 | 1,196 | 90.7 | 1,774 | 479 | – | – |
-|  | MUI X Data Grid 9.18.0 | 663 | 3,726 | 2,159 | 150 | 1,339 | 679 | – | – |
-|  | AG Grid 36.3.0 | 760 | 3,417 | 3,256 | 213 | 1,712 | 523 | – | – |
-|  | TanStack Table 9.3.1 | 621 | 4,457 | 3,652 | 287 | 935 | 399 | – | – |
-| 2026-11-14<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-10.1.5_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 10.1.5 | 470 | 1,450 | 1,251 | 90.6 | 1,645 | 418 | – | – |
-|  | MUI X Data Grid 9.18.0 | 628 | 3,911 | 2,196 | 150 | 1,312 | 591 | – | – |
-|  | AG Grid 36.3.0 | 743 | 3,347 | 3,405 | 213 | 1,635 | 422 | – | – |
-|  | TanStack Table 9.3.1 | 595 | 4,452 | 3,814 | 287 | 856 | 310 | – | – |
-| 2026-11-12<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-10.1.5_mui-9.17.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 10.1.5 | 565 | 2,120 | 1,374 | 90.7 | 2,081 | 570 | – | – |
-|  | MUI X Data Grid 9.17.0 | 745 | 5,466 | 2,596 | 150 | 1,693 | 806 | – | – |
-|  | AG Grid 36.3.0 | 808 | 4,067 | 3,306 | 213 | 2,155 | 665 | – | – |
-|  | TanStack Table 9.3.1 | 659 | 6,083 | 4,510 | 287 | 1,103 | 472 | – | – |
-| 2026-11-11<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V45 96-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-10.1.4_ag-grid-36.3.0) | Infinite Table 10.1.4 | 411 | 1,380 | 1,140 | 90.7 | 1,706 | 394 | – | – |
-|  | AG Grid 36.3.0 | 611 | 3,088 | 2,710 | 213 | 1,725 | 588 | – | – |
+| Run | Grid | Mount 1M | Memory 1M | Vertical scroll work 1M | Horizontal scroll work 1M | Update sorted 1M | Feed lag sorted 1M |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 2026-12-14<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 7763 64-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-12.1.1_mui-9.19.0_ag-grid-37.0.0_tanstack-9.3.1) | Infinite Table 12.1.1 | 565 | 90.7 | 2,188 | 632 | 659 | 1,220 |
+|  | MUI X Data Grid 9.19.0 | 808 | 145 | 1,842 | 970 | 3,310 | 6,219 |
+|  | AG Grid 37.0.0 | 743 | 202 | 2,270 | 942 | 4,243 | 4,967 |
+|  | TanStack Table 9.3.1 | 775 | 302 | 1,225 | 510 | 5,437 | 7,307 |
+| 2026-12-10<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-12.1.0_mui-9.19.0_ag-grid-37.0.0_tanstack-9.3.1) | Infinite Table 12.1.0 | 475 | 90.7 | 1,678 | 491 | 506 | 795 |
+|  | MUI X Data Grid 9.19.0 | 667 | 145 | 1,502 | 735 | 2,368 | 3,241 |
+|  | AG Grid 37.0.0 | 618 | 202 | 1,806 | 749 | 3,793 | 7,681 |
+|  | TanStack Table 9.3.1 | 655 | 302 | 941 | 404 | 5,012 | 5,905 |
+| 2026-12-10<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-12.0.0_mui-9.19.0_ag-grid-37.0.0_tanstack-9.3.1) | Infinite Table 12.0.0 | 546 | 90.7 | 1,777 | 523 | 538 | 742 |
+|  | MUI X Data Grid 9.19.0 | 790 | 145 | 1,544 | 765 | 2,502 | 3,512 |
+|  | AG Grid 37.0.0 | 723 | 202 | 1,951 | 779 | 4,179 | 8,452 |
+|  | TanStack Table 9.3.1 | 763 | 302 | 1,043 | 408 | 4,889 | 6,487 |
+| 2026-12-08<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V45 96-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-12.0.0_mui-9.19.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 12.0.0 | 360 | 90.7 | 1,549 | 380 | 420 | 487 |
+|  | MUI X Data Grid 9.19.0 | 528 | 145 | 1,270 | 570 | 2,052 | 2,976 |
+|  | AG Grid 36.3.0 | 619 | 213 | 1,617 | 480 | 3,571 | 5,784 |
+|  | TanStack Table 9.3.1 | 487 | 287 | 862 | 318 | 4,143 | 3,700 |
+| 2026-12-04<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-11.1.0_mui-9.19.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 11.1.0 | 447 | 90.6 | 1,322 | 408 | 508 | 738 |
+|  | MUI X Data Grid 9.19.0 | 678 | 145 | 1,122 | 566 | 2,090 | 2,437 |
+|  | AG Grid 36.3.0 | 723 | 213 | 1,552 | 408 | 4,161 | 8,256 |
+|  | TanStack Table 9.3.1 | 598 | 287 | 766 | 292 | 4,173 | 4,626 |
+| 2026-12-03<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-11.1.0_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 11.1.0 | 433 | 90.6 | 1,395 | 526 | 484 | 783 |
+|  | MUI X Data Grid 9.18.0 | 614 | 150 | 1,150 | 819 | 1,986 | 2,188 |
+|  | AG Grid 36.3.0 | 712 | 213 | 1,601 | 566 | 3,484 | 7,337 |
+|  | TanStack Table 9.3.1 | 582 | 287 | 798 | 456 | 3,565 | 4,767 |
+| 2026-12-02<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-11.0.3_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 11.0.3 | 555 | 90.6 | 1,496 | 456 | 536 | 976 |
+|  | MUI X Data Grid 9.18.0 | 660 | 150 | 1,260 | 674 | 2,307 | 3,522 |
+|  | AG Grid 36.3.0 | 746 | 213 | 1,664 | 495 | 4,280 | 4,943 |
+|  | TanStack Table 9.3.1 | 611 | 287 | 851 | 354 | 4,363 | 5,758 |
+| 2026-12-01<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-11.0.2_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 11.0.2 | 433 | 90.6 | 1,446 | 437 | 555 | 864 |
+|  | MUI X Data Grid 9.18.0 | 624 | 150 | 1,232 | 613 | 2,393 | 2,518 |
+|  | AG Grid 36.3.0 | 727 | 213 | 1,659 | 449 | 4,219 | 8,174 |
+|  | TanStack Table 9.3.1 | 584 | 287 | 844 | 321 | 4,517 | 4,789 |
+| 2026-11-27<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-11.0.1_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 11.0.1 | 487 | 90.7 | 1,660 | 475 | 484 | 625 |
+|  | MUI X Data Grid 9.18.0 | 638 | 150 | 1,451 | 719 | 2,247 | 2,744 |
+|  | AG Grid 36.3.0 | 814 | 213 | 1,881 | 563 | 3,747 | 7,546 |
+|  | TanStack Table 9.3.1 | 666 | 287 | 947 | 392 | 4,504 | 5,200 |
+| 2026-11-26<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-11.0.0_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 11.0.0 | 519 | 90.7 | 1,738 | 513 | 494 | 839 |
+|  | MUI X Data Grid 9.18.0 | 648 | 150 | 1,534 | 776 | 2,401 | 3,156 |
+|  | AG Grid 36.3.0 | 796 | 213 | 2,036 | 597 | 3,964 | 8,186 |
+|  | TanStack Table 9.3.1 | 657 | 287 | 992 | 432 | 4,754 | 5,627 |
+| 2026-11-25<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-10.2.1_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 10.2.1 | 484 | 90.7 | 1,355 | 443 | 505 | 610 |
+|  | MUI X Data Grid 9.18.0 | 636 | 150 | 1,160 | 673 | 2,118 | 2,741 |
+|  | AG Grid 36.3.0 | 747 | 213 | 1,558 | 499 | 4,169 | 8,370 |
+|  | TanStack Table 9.3.1 | 598 | 287 | 782 | 369 | 4,162 | 5,029 |
+| 2026-11-17<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-10.2.0_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 10.2.0 | 504 | 90.7 | 1,774 | 479 | – | – |
+|  | MUI X Data Grid 9.18.0 | 663 | 150 | 1,339 | 679 | – | – |
+|  | AG Grid 36.3.0 | 760 | 213 | 1,712 | 523 | – | – |
+|  | TanStack Table 9.3.1 | 621 | 287 | 935 | 399 | – | – |
+| 2026-11-14<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-10.1.5_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 10.1.5 | 470 | 90.6 | 1,645 | 418 | – | – |
+|  | MUI X Data Grid 9.18.0 | 628 | 150 | 1,312 | 591 | – | – |
+|  | AG Grid 36.3.0 | 743 | 213 | 1,635 | 422 | – | – |
+|  | TanStack Table 9.3.1 | 595 | 287 | 856 | 310 | – | – |
+| 2026-11-12<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-10.1.5_mui-9.17.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 10.1.5 | 565 | 90.7 | 2,081 | 570 | – | – |
+|  | MUI X Data Grid 9.17.0 | 745 | 150 | 1,693 | 806 | – | – |
+|  | AG Grid 36.3.0 | 808 | 213 | 2,155 | 665 | – | – |
+|  | TanStack Table 9.3.1 | 659 | 287 | 1,103 | 472 | – | – |
+| 2026-11-11<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V45 96-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-10.1.4_ag-grid-36.3.0) | Infinite Table 10.1.4 | 411 | 90.7 | 1,706 | 394 | – | – |
+|  | AG Grid 36.3.0 | 611 | 213 | 1,725 | 588 | – | – |
+
+### Sorting 1M rows
+
+The same runs: the three clicks on the header of a string column and of a number column - ascending (the first, cold sort), descending, and back to unsorted - from the click to the rows painted, in ms. The older runs did not measure the third click.
+
+| Run | Grid | String asc | String desc | String unsort | Number asc | Number desc | Number unsort |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 2026-12-14<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 7763 64-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-12.1.1_mui-9.19.0_ag-grid-37.0.0_tanstack-9.3.1) | Infinite Table 12.1.1 | 1,961 | 827 | – | 679 | 714 | – |
+|  | MUI X Data Grid 9.19.0 | 5,116 | 5,237 | – | 2,508 | 3,380 | – |
+|  | AG Grid 37.0.0 | 3,613 | 3,533 | – | 3,078 | 3,213 | – |
+|  | TanStack Table 9.3.1 | 4,839 | 4,853 | – | 4,116 | 4,027 | – |
+| 2026-12-10<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-12.1.0_mui-9.19.0_ag-grid-37.0.0_tanstack-9.3.1) | Infinite Table 12.1.0 | 1,695 | 646 | – | 529 | 559 | – |
+|  | MUI X Data Grid 9.19.0 | 4,290 | 4,278 | – | 2,130 | 2,984 | – |
+|  | AG Grid 37.0.0 | 3,445 | 3,409 | – | 2,924 | 3,065 | – |
+|  | TanStack Table 9.3.1 | 4,660 | 4,707 | – | 3,891 | 3,740 | – |
+| 2026-12-10<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-12.0.0_mui-9.19.0_ag-grid-37.0.0_tanstack-9.3.1) | Infinite Table 12.0.0 | 1,823 | 2,041 | – | 595 | 627 | – |
+|  | MUI X Data Grid 9.19.0 | 4,463 | 4,586 | – | 2,307 | 3,245 | – |
+|  | AG Grid 37.0.0 | 3,812 | 3,751 | – | 3,147 | 3,293 | – |
+|  | TanStack Table 9.3.1 | 4,931 | 4,830 | – | 4,149 | 3,943 | – |
+| 2026-12-08<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V45 96-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-12.0.0_mui-9.19.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 12.0.0 | 1,221 | 1,341 | – | 502 | 497 | – |
+|  | MUI X Data Grid 9.19.0 | 3,031 | 3,104 | – | 1,937 | 2,789 | – |
+|  | AG Grid 36.3.0 | 2,801 | 2,651 | – | 2,639 | 2,649 | – |
+|  | TanStack Table 9.3.1 | 3,481 | 3,662 | – | 3,708 | 3,320 | – |
+| 2026-12-04<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-11.1.0_mui-9.19.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 11.1.0 | 1,365 | 1,395 | – | 505 | 509 | – |
+|  | MUI X Data Grid 9.19.0 | 3,495 | 3,585 | – | 1,751 | 2,408 | – |
+|  | AG Grid 36.3.0 | 3,097 | 3,107 | – | 2,821 | 2,964 | – |
+|  | TanStack Table 9.3.1 | 4,121 | 4,038 | – | 3,144 | 3,216 | – |
+| 2026-12-03<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-11.1.0_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 11.1.0 | 1,301 | 1,305 | – | 516 | 482 | – |
+|  | MUI X Data Grid 9.18.0 | 3,147 | 3,351 | – | 1,867 | 2,486 | – |
+|  | AG Grid 36.3.0 | 2,965 | 2,962 | – | 2,880 | 2,989 | – |
+|  | TanStack Table 9.3.1 | 3,792 | 3,814 | – | 3,218 | 3,191 | – |
+| 2026-12-02<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-11.0.3_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 11.0.3 | 1,549 | 1,573 | – | 577 | 599 | – |
+|  | MUI X Data Grid 9.18.0 | 4,234 | 4,261 | – | 2,436 | 3,291 | – |
+|  | AG Grid 36.3.0 | 3,607 | 3,653 | – | 3,560 | 3,654 | – |
+|  | TanStack Table 9.3.1 | 4,673 | 4,674 | – | 4,051 | 4,155 | – |
+| 2026-12-01<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-11.0.2_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 11.0.2 | 1,377 | 1,479 | – | 506 | 502 | – |
+|  | MUI X Data Grid 9.18.0 | 3,558 | 3,518 | – | 1,917 | 2,440 | – |
+|  | AG Grid 36.3.0 | 3,239 | 3,208 | – | 2,847 | 3,030 | – |
+|  | TanStack Table 9.3.1 | 4,125 | 3,991 | – | 3,268 | 3,257 | – |
+| 2026-11-27<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-11.0.1_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 11.0.1 | 1,637 | 1,814 | – | 531 | 559 | – |
+|  | MUI X Data Grid 9.18.0 | 4,380 | 4,554 | – | 2,092 | 2,957 | – |
+|  | AG Grid 36.3.0 | 3,476 | 3,620 | – | 2,890 | 2,923 | – |
+|  | TanStack Table 9.3.1 | 4,561 | 4,478 | – | 3,784 | 3,592 | – |
+| 2026-11-26<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-11.0.0_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 11.0.0 | 1,813 | 2,060 | – | 534 | 575 | – |
+|  | MUI X Data Grid 9.18.0 | 4,435 | 4,472 | – | 2,315 | 3,182 | – |
+|  | AG Grid 36.3.0 | 3,544 | 3,617 | – | 3,024 | 3,084 | – |
+|  | TanStack Table 9.3.1 | 4,704 | 4,765 | – | 3,948 | 3,847 | – |
+| 2026-11-25<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-10.2.1_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 10.2.1 | 1,363 | 1,432 | – | 514 | 516 | – |
+|  | MUI X Data Grid 9.18.0 | 3,458 | 3,758 | – | 1,853 | 2,436 | – |
+|  | AG Grid 36.3.0 | 3,138 | 3,168 | – | 2,982 | 3,060 | – |
+|  | TanStack Table 9.3.1 | 4,115 | 3,989 | – | 3,340 | 3,392 | – |
+| 2026-11-17<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-10.2.0_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 10.2.0 | 1,443 | 1,489 | – | 1,196 | 1,282 | – |
+|  | MUI X Data Grid 9.18.0 | 3,726 | 3,978 | – | 2,159 | 2,974 | – |
+|  | AG Grid 36.3.0 | 3,417 | 3,355 | – | 3,256 | 3,306 | – |
+|  | TanStack Table 9.3.1 | 4,457 | 4,196 | – | 3,652 | 3,579 | – |
+| 2026-11-14<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-10.1.5_mui-9.18.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 10.1.5 | 1,450 | 1,547 | – | 1,251 | 1,351 | – |
+|  | MUI X Data Grid 9.18.0 | 3,911 | 3,976 | – | 2,196 | 3,091 | – |
+|  | AG Grid 36.3.0 | 3,347 | 3,253 | – | 3,405 | 3,452 | – |
+|  | TanStack Table 9.3.1 | 4,452 | 4,463 | – | 3,814 | 3,901 | – |
+| 2026-11-12<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-10.1.5_mui-9.17.0_ag-grid-36.3.0_tanstack-9.3.1) | Infinite Table 10.1.5 | 2,120 | 2,431 | – | 1,374 | 1,479 | – |
+|  | MUI X Data Grid 9.17.0 | 5,466 | 5,478 | – | 2,596 | 3,760 | – |
+|  | AG Grid 36.3.0 | 4,067 | 4,141 | – | 3,306 | 3,379 | – |
+|  | TanStack Table 9.3.1 | 6,083 | 5,848 | – | 4,510 | 4,527 | – |
+| 2026-11-11<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V45 96-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-10.1.4_ag-grid-36.3.0) | Infinite Table 10.1.4 | 1,380 | 1,586 | – | 1,140 | 1,142 | – |
+|  | AG Grid 36.3.0 | 3,088 | 3,034 | – | 2,710 | 2,728 | – |
 
 <!-- results:end -->
 
@@ -369,6 +434,9 @@ Each grid is on its defaults. Only what makes the layouts identical is set:
   its body, and see "License key" below for Infinite Table. With 1M rows the
   bodies match to within a pixel: there, AG Grid's body only takes odd
   heights and MUI's only even ones.
+- **The same clicks.** In all four grids the first click on a header sorts
+  ascending, the second one descending, and the third one removes the sort:
+  the rows are back in the order of the data.
 
 What is set for each grid, and why:
 
@@ -445,7 +513,7 @@ The report has these numbers for every run, under each size.
 | Id                       |                                                                                            |
 | ------------------------ | ------------------------------------------------------------------------------------------ |
 | `mount`                  | mount the grid, all rows in memory: time to first rows painted, to settled, memory, DOM    |
-| `sort-string`            | click a string column header - ascending (cold), then descending                           |
+| `sort-string`            | click a string column header 3 times: ascending (cold), descending, back to unsorted       |
 | `sort-number`            | the same, for a number column                                                              |
 | `scroll-jump`            | ten programmatic jumps to far-away scroll positions                                        |
 | `scroll-vertical`        | a wheel gesture down: frame rate, frame outcomes, main-thread work                         |
