@@ -3,6 +3,1898 @@
     "versions": {
       "mui": "9.20.0",
       "ag-grid": "37.0.0",
+      "tanstack": "9.3.6",
+      "infinite": "12.2.0"
+    },
+    "date": "2026-12-22T14:23:30.275Z",
+    "chrome": "136.0.7103.25",
+    "headless": true,
+    "runs": 5,
+    "machine": "AMD EPYC 7763 64-Core Processor × 4",
+    "os": "Linux 7.0.0-1020-azure x64",
+    "runner": "GitHub Actions, ubuntu-24.04",
+    "metrics": {
+      "1m/mount/visibleMs": {
+        "values": {
+          "mui": 817.226,
+          "ag-grid": 743.425,
+          "tanstack": 604.84,
+          "infinite": 585.61
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/mount/settledMs": {
+        "values": {
+          "mui": 817.226,
+          "ag-grid": 836.251,
+          "tanstack": 604.84,
+          "infinite": 585.61
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/mount/scriptMs": {
+        "values": {
+          "mui": 800.016,
+          "ag-grid": 714.22,
+          "tanstack": 585.1220000000001,
+          "infinite": 550.8799999999999
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/mount/layoutMs": {
+        "values": {
+          "mui": 5.579000000000001,
+          "ag-grid": 7.457999999999999,
+          "tanstack": 8.087,
+          "infinite": 6.992
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/mount/styleMs": {
+        "values": {
+          "mui": 5.732,
+          "ag-grid": 14.157,
+          "tanstack": 3.678,
+          "infinite": 14.702
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "≈",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/mount/taskMs": {
+        "values": {
+          "mui": 821.064,
+          "ag-grid": 783.8859999999999,
+          "tanstack": 607.389,
+          "infinite": 589.979
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/mount/memoryMB": {
+        "values": {
+          "mui": 145.2514066696167,
+          "ag-grid": 202.09943008422852,
+          "tanstack": 168.59857273101807,
+          "infinite": 90.7081527709961
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "MB",
+        "better": "lower"
+      },
+      "1m/mount/heapMB": {
+        "values": {
+          "mui": 145.22352981567383,
+          "ag-grid": 202.03538513183594,
+          "tanstack": 153.33794021606445,
+          "infinite": 90.70380783081055
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "MB",
+        "better": "lower"
+      },
+      "1m/mount/buffersMB": {
+        "values": {
+          "mui": 0.027876853942871094,
+          "ag-grid": 0.06404495239257812,
+          "tanstack": 15.260632514953613,
+          "infinite": 0.004344940185546875
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "MB",
+        "better": "lower"
+      },
+      "1m/mount/wasmMB": {
+        "values": {
+          "mui": 0,
+          "ag-grid": 0,
+          "tanstack": 0,
+          "infinite": 0
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "≈",
+          "tanstack": "≈"
+        },
+        "unit": "MB",
+        "better": "lower"
+      },
+      "1m/mount/gridElements": {
+        "values": {
+          "mui": 530,
+          "ag-grid": 634,
+          "tanstack": 352,
+          "infinite": 609
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "infinite",
+          "tanstack": "tanstack"
+        },
+        "unit": "",
+        "better": "lower"
+      },
+      "1m/sort-string/ascVisibleMs": {
+        "values": {
+          "mui": 5077.045,
+          "ag-grid": 3598.106,
+          "tanstack": 3644.157,
+          "infinite": 1949.074
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-string/ascSettledMs": {
+        "values": {
+          "mui": 5077.045,
+          "ag-grid": 3598.106,
+          "tanstack": 3644.157,
+          "infinite": 1961.781
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-string/descVisibleMs": {
+        "values": {
+          "mui": 5316.939,
+          "ag-grid": 3580.792,
+          "tanstack": 3628.178,
+          "infinite": 759.722
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-string/descSettledMs": {
+        "values": {
+          "mui": 5316.939,
+          "ag-grid": 3580.792,
+          "tanstack": 3628.178,
+          "infinite": 759.722
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-string/unsortVisibleMs": {
+        "values": {
+          "mui": 472.783,
+          "ag-grid": 194.496,
+          "tanstack": 16.464,
+          "infinite": 480.321
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "ag-grid",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-string/unsortSettledMs": {
+        "values": {
+          "mui": 472.783,
+          "ag-grid": 194.496,
+          "tanstack": 16.464,
+          "infinite": 775.518
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "ag-grid",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-string/ascScriptMs": {
+        "values": {
+          "mui": 5062.578,
+          "ag-grid": 3577.603,
+          "tanstack": 3634.2170000000006,
+          "infinite": 1933.0409999999997
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-string/descScriptMs": {
+        "values": {
+          "mui": 5305.384000000001,
+          "ag-grid": 3565.1789999999996,
+          "tanstack": 3618.315000000001,
+          "infinite": 746.5550000000003
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-string/unsortScriptMs": {
+        "values": {
+          "mui": 456.68299999999994,
+          "ag-grid": 179.0920000000007,
+          "tanstack": 6.682000000001409,
+          "infinite": 467.00399999999973
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "ag-grid",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-number/ascVisibleMs": {
+        "values": {
+          "mui": 2592.033,
+          "ag-grid": 3127.777,
+          "tanstack": 3198.449,
+          "infinite": 695.75
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-number/ascSettledMs": {
+        "values": {
+          "mui": 2592.033,
+          "ag-grid": 3127.777,
+          "tanstack": 3198.449,
+          "infinite": 712.616
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-number/descVisibleMs": {
+        "values": {
+          "mui": 3413.731,
+          "ag-grid": 3197.204,
+          "tanstack": 2985.331,
+          "infinite": 720.053
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-number/descSettledMs": {
+        "values": {
+          "mui": 3413.731,
+          "ag-grid": 3197.204,
+          "tanstack": 2985.331,
+          "infinite": 720.053
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-number/unsortVisibleMs": {
+        "values": {
+          "mui": 472.44,
+          "ag-grid": 196.86,
+          "tanstack": 16.245,
+          "infinite": 402.934
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "ag-grid",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-number/unsortSettledMs": {
+        "values": {
+          "mui": 472.44,
+          "ag-grid": 196.86,
+          "tanstack": 16.245,
+          "infinite": 710.396
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "ag-grid",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-number/ascScriptMs": {
+        "values": {
+          "mui": 2578.242,
+          "ag-grid": 3106.1420000000003,
+          "tanstack": 3188.6179999999995,
+          "infinite": 679.333
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-number/descScriptMs": {
+        "values": {
+          "mui": 3402.9870000000005,
+          "ag-grid": 3183.6459999999997,
+          "tanstack": 2974.951,
+          "infinite": 707.9029999999999
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-number/unsortScriptMs": {
+        "values": {
+          "mui": 455.5989999999994,
+          "ag-grid": 181.64099999999993,
+          "tanstack": 6.5429999999997435,
+          "infinite": 388.8010000000004
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "ag-grid",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-jump/visibleMs": {
+        "values": {
+          "mui": 28.299500000000002,
+          "ag-grid": 44.745999999999995,
+          "tanstack": 14.966000000000001,
+          "infinite": 45.873999999999995
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "≈",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-jump/visibleMaxMs": {
+        "values": {
+          "mui": 54.86,
+          "ag-grid": 89.186,
+          "tanstack": 43.818,
+          "infinite": 63.831
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "infinite",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-jump/settledMs": {
+        "values": {
+          "mui": 28.299500000000002,
+          "ag-grid": 44.745999999999995,
+          "tanstack": 14.966000000000001,
+          "infinite": 45.873999999999995
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "≈",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-jump/scriptMs": {
+        "values": {
+          "mui": 202.72100000000015,
+          "ag-grid": 330.77,
+          "tanstack": 101.92000000000002,
+          "infinite": 274.25699999999995
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "infinite",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-vertical/presentedAllPct": {
+        "values": {
+          "mui": 50,
+          "ag-grid": 48.717948717948715,
+          "tanstack": 50.27472527472527,
+          "infinite": 67.44186046511628
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "%",
+        "better": "higher"
+      },
+      "1m/scroll-vertical/partialPct": {
+        "values": {
+          "mui": 49.171270718232044,
+          "ag-grid": 48.13753581661891,
+          "tanstack": 49.45054945054945,
+          "infinite": 32.55813953488372
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/scroll-vertical/droppedPct": {
+        "values": {
+          "mui": 0.8287292817679558,
+          "ag-grid": 3.151862464183381,
+          "tanstack": 0.27472527472527475,
+          "infinite": 0
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/scroll-vertical/rafFps": {
+        "values": {
+          "mui": 59.35610242024507,
+          "ag-grid": 56.75921120913336,
+          "tanstack": 60.00193554630794,
+          "infinite": 52.906058840570175
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "ag-grid",
+          "tanstack": "tanstack"
+        },
+        "unit": "fps",
+        "better": "higher"
+      },
+      "1m/scroll-vertical/p95FrameMs": {
+        "values": {
+          "mui": 16.799999999999706,
+          "ag-grid": 20.080000000000013,
+          "tanstack": 16.774999999999636,
+          "infinite": 33.29999999999973
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "≈",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-vertical/maxFrameMs": {
+        "values": {
+          "mui": 33.399999999999636,
+          "ag-grid": 49.90000000000009,
+          "tanstack": 16.800000000000182,
+          "infinite": 116.69999999999982
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "ag-grid",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-vertical/longFramesPct": {
+        "values": {
+          "mui": 1.0869565217391304,
+          "ag-grid": 5.084745762711865,
+          "tanstack": 0,
+          "infinite": 6.097560975609756
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "≈",
+          "tanstack": "tanstack"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/scroll-vertical/loafBlockingMs": {
+        "values": {
+          "mui": 0,
+          "ag-grid": 0,
+          "tanstack": 0,
+          "infinite": 0
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "≈",
+          "tanstack": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-vertical/scriptMs": {
+        "values": {
+          "mui": 793.8800000000001,
+          "ag-grid": 1089.3029999999999,
+          "tanstack": 482.148,
+          "infinite": 994.554
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "infinite",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-vertical/layoutMs": {
+        "values": {
+          "mui": 77.478,
+          "ag-grid": 122.878,
+          "tanstack": 103.101,
+          "infinite": 118.47200000000001
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "≈",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-vertical/styleMs": {
+        "values": {
+          "mui": 113.48700000000001,
+          "ag-grid": 536.833,
+          "tanstack": 55.853,
+          "infinite": 364.985
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "infinite",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-vertical/taskMs": {
+        "values": {
+          "mui": 1784.6010000000003,
+          "ag-grid": 2249.6450000000004,
+          "tanstack": 1116.7160000000003,
+          "infinite": 2143.7610000000004
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "infinite",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-horizontal/presentedAllPct": {
+        "values": {
+          "mui": 51.09170305676856,
+          "ag-grid": 75.17241379310344,
+          "tanstack": 80.28169014084507,
+          "infinite": 95.8041958041958
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "%",
+        "better": "higher"
+      },
+      "1m/scroll-horizontal/partialPct": {
+        "values": {
+          "mui": 47.161572052401745,
+          "ag-grid": 22.06896551724138,
+          "tanstack": 19.014084507042252,
+          "infinite": 4.195804195804196
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/scroll-horizontal/droppedPct": {
+        "values": {
+          "mui": 1.7467248908296942,
+          "ag-grid": 1.7964071856287425,
+          "tanstack": 0.7042253521126761,
+          "infinite": 0
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "≈"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/scroll-horizontal/rafFps": {
+        "values": {
+          "mui": 60.001889823301525,
+          "ag-grid": 60.00285727891806,
+          "tanstack": 60.00292697204741,
+          "infinite": 60.003000150007516
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "≈",
+          "tanstack": "≈"
+        },
+        "unit": "fps",
+        "better": "higher"
+      },
+      "1m/scroll-horizontal/p95FrameMs": {
+        "values": {
+          "mui": 16.774999999999636,
+          "ag-grid": 16.700000000000728,
+          "tanstack": 16.700000000000728,
+          "infinite": 16.799999999999272
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "≈",
+          "tanstack": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-horizontal/maxFrameMs": {
+        "values": {
+          "mui": 16.800000000000182,
+          "ag-grid": 16.800000000000182,
+          "tanstack": 16.800000000000182,
+          "infinite": 16.800000000000182
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "≈",
+          "tanstack": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-horizontal/longFramesPct": {
+        "values": {
+          "mui": 0,
+          "ag-grid": 0,
+          "tanstack": 0,
+          "infinite": 0
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "≈",
+          "tanstack": "≈"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/scroll-horizontal/loafBlockingMs": {
+        "values": {
+          "mui": 0,
+          "ag-grid": 0,
+          "tanstack": 0,
+          "infinite": 0
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "≈",
+          "tanstack": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-horizontal/scriptMs": {
+        "values": {
+          "mui": 460.28400000000016,
+          "ag-grid": 318.72599999999983,
+          "tanstack": 190.82199999999983,
+          "infinite": 228.3029999999999
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-horizontal/layoutMs": {
+        "values": {
+          "mui": 52.381,
+          "ag-grid": 80.346,
+          "tanstack": 55.508,
+          "infinite": 14.800999999999998
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-horizontal/styleMs": {
+        "values": {
+          "mui": 26.514999999999997,
+          "ag-grid": 52.379999999999995,
+          "tanstack": 16.242,
+          "infinite": 65.206
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "ag-grid",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-horizontal/taskMs": {
+        "values": {
+          "mui": 919.953,
+          "ag-grid": 912.3330000000003,
+          "tanstack": 497.6250000000002,
+          "infinite": 614.1960000000001
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/correctness-vertical/blankPct": {
+        "values": {
+          "mui": 0,
+          "ag-grid": 2.2222222222222223,
+          "tanstack": 1.5189873417721518,
+          "infinite": 0
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/correctness-vertical/wrongPct": {
+        "values": {
+          "mui": 0,
+          "ag-grid": 0,
+          "tanstack": 0,
+          "infinite": 72.12341197822141
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "ag-grid",
+          "tanstack": "tanstack"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/correctness-vertical/badFramesPct": {
+        "values": {
+          "mui": 0,
+          "ag-grid": 11.11111111111111,
+          "tanstack": 7.59493670886076,
+          "infinite": 76.66666666666667
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "ag-grid",
+          "tanstack": "tanstack"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/correctness-vertical/worstFrameOkPct": {
+        "values": {
+          "mui": 100,
+          "ag-grid": 80,
+          "tanstack": 80,
+          "infinite": 0
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "ag-grid",
+          "tanstack": "tanstack"
+        },
+        "unit": "%",
+        "better": "higher"
+      },
+      "1m/correctness-horizontal/blankPct": {
+        "values": {
+          "mui": 0,
+          "ag-grid": 0,
+          "tanstack": 0,
+          "infinite": 0
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "≈",
+          "tanstack": "≈"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/correctness-horizontal/wrongPct": {
+        "values": {
+          "mui": 0,
+          "ag-grid": 0,
+          "tanstack": 0,
+          "infinite": 0
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "≈",
+          "tanstack": "≈"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/correctness-horizontal/badFramesPct": {
+        "values": {
+          "mui": 0,
+          "ag-grid": 0,
+          "tanstack": 0,
+          "infinite": 0
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "≈",
+          "tanstack": "≈"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/correctness-horizontal/worstFrameOkPct": {
+        "values": {
+          "mui": 100,
+          "ag-grid": 100,
+          "tanstack": 100,
+          "infinite": 100
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "≈",
+          "tanstack": "≈"
+        },
+        "unit": "%",
+        "better": "higher"
+      },
+      "1m/visual-blank-vertical/blankFramesPct": {
+        "values": {
+          "mui": 0,
+          "ag-grid": 92,
+          "tanstack": 18.333333333333332,
+          "infinite": 0
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/visual-blank-vertical/blankAreaPct": {
+        "values": {
+          "mui": 0,
+          "ag-grid": 51.731893837156996,
+          "tanstack": 6.918238993710692,
+          "infinite": 0
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/visual-blank-vertical/maxBlankRows": {
+        "values": {
+          "mui": 0,
+          "ag-grid": 18,
+          "tanstack": 16,
+          "infinite": 0
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "rows",
+        "better": "lower"
+      },
+      "1m/visual-blank-vertical/capturedFrames": {
+        "values": {
+          "mui": 52,
+          "ag-grid": 24,
+          "tanstack": 60,
+          "infinite": 58
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "≈"
+        },
+        "unit": "",
+        "better": "higher"
+      },
+      "1m/updates-low/visibleMs": {
+        "values": {
+          "mui": 492.766,
+          "ag-grid": 82.075,
+          "tanstack": 359.301,
+          "infinite": 367.645
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "ag-grid",
+          "tanstack": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low/visibleMaxMs": {
+        "values": {
+          "mui": 677.3,
+          "ag-grid": 96.852,
+          "tanstack": 586.343,
+          "infinite": 493.659
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "ag-grid",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low/settledMs": {
+        "values": {
+          "mui": 492.766,
+          "ag-grid": 82.075,
+          "tanstack": 359.301,
+          "infinite": 367.645
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "ag-grid",
+          "tanstack": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low/layoutMs": {
+        "values": {
+          "mui": 3.5029999999999992,
+          "ag-grid": 3.7350000000000003,
+          "tanstack": 5.314000000000003,
+          "infinite": 3.191999999999999
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "≈",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low/styleMs": {
+        "values": {
+          "mui": 2.186999999999999,
+          "ag-grid": 0,
+          "tanstack": 0,
+          "infinite": 0.1549999999999989
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "ag-grid",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low/taskMs": {
+        "values": {
+          "mui": 2710.1960000000004,
+          "ag-grid": 605.3530000000001,
+          "tanstack": 2050.0839999999994,
+          "infinite": 1987.0900000000001
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "ag-grid",
+          "tanstack": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-sorted/visibleMs": {
+        "values": {
+          "mui": 2881.362,
+          "ag-grid": 3986.357,
+          "tanstack": 3577.684,
+          "infinite": 612.699
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-sorted/visibleMaxMs": {
+        "values": {
+          "mui": 3381.746,
+          "ag-grid": 4093.987,
+          "tanstack": 3854.782,
+          "infinite": 861.562
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-sorted/settledMs": {
+        "values": {
+          "mui": 2881.362,
+          "ag-grid": 3986.357,
+          "tanstack": 3577.684,
+          "infinite": 612.699
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-sorted/layoutMs": {
+        "values": {
+          "mui": 6.390999999999997,
+          "ag-grid": 5.035999999999999,
+          "tanstack": 9.296000000000001,
+          "infinite": 12.674999999999999
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "ag-grid",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-sorted/styleMs": {
+        "values": {
+          "mui": 18.769000000000002,
+          "ag-grid": 15.586000000000002,
+          "tanstack": 8.086,
+          "infinite": 0.2260000000000005
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-sorted/taskMs": {
+        "values": {
+          "mui": 15117.026,
+          "ag-grid": 20149.158,
+          "tanstack": 17909.068,
+          "infinite": 3393.4159999999997
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-filtered/visibleMs": {
+        "values": {
+          "mui": 767.95,
+          "ag-grid": 313.312,
+          "tanstack": 492.346,
+          "infinite": 300.049
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "≈",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-filtered/visibleMaxMs": {
+        "values": {
+          "mui": 964.428,
+          "ag-grid": 364.725,
+          "tanstack": 736.78,
+          "infinite": 434.464
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "ag-grid",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-filtered/settledMs": {
+        "values": {
+          "mui": 767.95,
+          "ag-grid": 313.312,
+          "tanstack": 492.346,
+          "infinite": 302.912
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "≈",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-filtered/layoutMs": {
+        "values": {
+          "mui": 4.589000000000001,
+          "ag-grid": 5.613999999999999,
+          "tanstack": 5.0329999999999995,
+          "infinite": 4.962999999999998
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "≈",
+          "tanstack": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-filtered/styleMs": {
+        "values": {
+          "mui": 4.032,
+          "ag-grid": 2.2220000000000018,
+          "tanstack": 1.5750000000000004,
+          "infinite": 0.3679999999999968
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-filtered/taskMs": {
+        "values": {
+          "mui": 4024.953,
+          "ag-grid": 1731.6939999999997,
+          "tanstack": 2700.3880000000004,
+          "infinite": 1666.6179999999997
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "≈",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-grouped/visibleMs": {
+        "values": {
+          "tanstack": 1089.689,
+          "infinite": 1059.685
+        },
+        "winners": {
+          "tanstack": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-grouped/visibleMaxMs": {
+        "values": {
+          "tanstack": 1406.454,
+          "infinite": 1568.711
+        },
+        "winners": {
+          "tanstack": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-grouped/settledMs": {
+        "values": {
+          "tanstack": 1089.689,
+          "infinite": 1059.685
+        },
+        "winners": {
+          "tanstack": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-grouped/layoutMs": {
+        "values": {
+          "tanstack": 2.548999999999999,
+          "infinite": 1.6419999999999977
+        },
+        "winners": {
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-grouped/styleMs": {
+        "values": {
+          "tanstack": 0,
+          "infinite": 0.3119999999999998
+        },
+        "winners": {
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-grouped/taskMs": {
+        "values": {
+          "tanstack": 5875.18,
+          "infinite": 6051.843
+        },
+        "winners": {
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high/lagMs": {
+        "values": {
+          "mui": 885.5290000000005,
+          "ag-grid": 115.14199999999983,
+          "tanstack": 563.0140000000001,
+          "infinite": 502.6229999999996
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "ag-grid",
+          "tanstack": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high/delayP95Ms": {
+        "values": {
+          "mui": 346.62000000008845,
+          "ag-grid": 71.92499999990687,
+          "tanstack": 537.1850000000792,
+          "infinite": 404.6850000000792
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "ag-grid",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high/fps": {
+        "values": {
+          "mui": 3.6994949572800824,
+          "ag-grid": 13.133927878683368,
+          "tanstack": 2.42130004441985,
+          "infinite": 4.876641860815068
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "ag-grid",
+          "tanstack": "infinite"
+        },
+        "unit": "fps",
+        "better": "higher"
+      },
+      "1m/updates-high/p95GapMs": {
+        "values": {
+          "mui": 529.6701499999998,
+          "ag-grid": 106.21950000000005,
+          "tanstack": 643.5115000000001,
+          "infinite": 487.17650000000003
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "ag-grid",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high/maxGapMs": {
+        "values": {
+          "mui": 688.503,
+          "ag-grid": 165.967,
+          "tanstack": 686.275,
+          "infinite": 536.505
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "ag-grid",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high/blockingMs": {
+        "values": {
+          "mui": 3869.9529999999995,
+          "ag-grid": 1345.8140000000003,
+          "tanstack": 3957.259,
+          "infinite": 3751.143
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "ag-grid",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high/layoutMs": {
+        "values": {
+          "mui": 5.629000000000002,
+          "ag-grid": 34.160000000000004,
+          "tanstack": 9.206,
+          "infinite": 6.248000000000002
+        },
+        "winners": {
+          "mui": "≈",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high/styleMs": {
+        "values": {
+          "mui": 3.4070000000000005,
+          "ag-grid": 0,
+          "tanstack": 0,
+          "infinite": 0.167999999999998
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "ag-grid",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high/taskMs": {
+        "values": {
+          "mui": 5069.469,
+          "ag-grid": 4085.4220000000005,
+          "tanstack": 4565.417,
+          "infinite": 4492.326999999999
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "ag-grid",
+          "tanstack": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-sorted/lagMs": {
+        "values": {
+          "mui": 4755.389999999999,
+          "ag-grid": 7979.669,
+          "tanstack": 6519.289000000001,
+          "infinite": 1098.4250000000002
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-sorted/delayP95Ms": {
+        "values": {
+          "mui": 2663.899999999907,
+          "ag-grid": 3772.2999999998137,
+          "tanstack": 3748.1999999997206,
+          "infinite": 713.3999999999071
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-sorted/fps": {
+        "values": {
+          "mui": 0.6868611475847101,
+          "ag-grid": 0.2508430626299106,
+          "tanstack": 0.27525903021656,
+          "infinite": 2.463294542760425
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "fps",
+        "better": "higher"
+      },
+      "1m/updates-high-sorted/p95GapMs": {
+        "values": {
+          "mui": 2920.7405,
+          "ag-grid": 7499.3339,
+          "tanstack": 3924.3666,
+          "infinite": 849.8585499999999
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-sorted/maxGapMs": {
+        "values": {
+          "mui": 2937.888,
+          "ag-grid": 7881.919,
+          "tanstack": 3975.555,
+          "infinite": 919.151
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-sorted/blockingMs": {
+        "values": {
+          "mui": 8369.985,
+          "ag-grid": 11736.932999999999,
+          "tanstack": 10320.461,
+          "infinite": 4588.25
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-sorted/layoutMs": {
+        "values": {
+          "mui": 4.885000000000001,
+          "ag-grid": 3.685000000000001,
+          "tanstack": 5.704999999999998,
+          "infinite": 16.434
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "ag-grid",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-sorted/styleMs": {
+        "values": {
+          "mui": 9.969,
+          "ag-grid": 9.953,
+          "tanstack": 3.6990000000000003,
+          "infinite": 0.18400000000000014
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-sorted/taskMs": {
+        "values": {
+          "mui": 8796.889000000001,
+          "ag-grid": 11960.996000000001,
+          "tanstack": 10501.148999999998,
+          "infinite": 5080.263
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-filtered/lagMs": {
+        "values": {
+          "mui": 809.9530000000004,
+          "ag-grid": 418.22099999999955,
+          "tanstack": 1421.8469999999998,
+          "infinite": 341.6890000000003
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "≈",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-filtered/delayP95Ms": {
+        "values": {
+          "mui": 775.2100000001724,
+          "ag-grid": 302.3299999997253,
+          "tanstack": 834.3000000002796,
+          "infinite": 333.7200000001817
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "ag-grid",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-filtered/fps": {
+        "values": {
+          "mui": 1.8789328413034534,
+          "ag-grid": 3.1831051691126935,
+          "tanstack": 1.6660967998538279,
+          "infinite": 5.346085529349342
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "fps",
+        "better": "higher"
+      },
+      "1m/updates-high-filtered/p95GapMs": {
+        "values": {
+          "mui": 850.3582,
+          "ag-grid": 483.74584999999985,
+          "tanstack": 928.7045999999999,
+          "infinite": 420.21329999999983
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-filtered/maxGapMs": {
+        "values": {
+          "mui": 854.833,
+          "ag-grid": 779.789,
+          "tanstack": 1049.647,
+          "infinite": 457.92
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-filtered/blockingMs": {
+        "values": {
+          "mui": 4294.023,
+          "ag-grid": 3670.9679999999994,
+          "tanstack": 4917.9580000000005,
+          "infinite": 3516.2370000000005
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-filtered/layoutMs": {
+        "values": {
+          "mui": 4.749999999999997,
+          "ag-grid": 10.029000000000002,
+          "tanstack": 7.574000000000001,
+          "infinite": 10.418999999999999
+        },
+        "winners": {
+          "mui": "mui",
+          "ag-grid": "≈",
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-filtered/styleMs": {
+        "values": {
+          "mui": 4.257000000000001,
+          "ag-grid": 2.8510000000000026,
+          "tanstack": 1.809,
+          "infinite": 0.5260000000000021
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "infinite",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-filtered/taskMs": {
+        "values": {
+          "mui": 4790.882,
+          "ag-grid": 4399.0779999999995,
+          "tanstack": 5403.423,
+          "infinite": 4327.349999999999
+        },
+        "winners": {
+          "mui": "infinite",
+          "ag-grid": "≈",
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-grouped/lagMs": {
+        "values": {
+          "tanstack": 1824.9660000000003,
+          "infinite": 2069.7479999999996
+        },
+        "winners": {
+          "tanstack": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-grouped/delayP95Ms": {
+        "values": {
+          "tanstack": 1170.0000000000002,
+          "infinite": 1331.9350000000095
+        },
+        "winners": {
+          "tanstack": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-grouped/fps": {
+        "values": {
+          "tanstack": 0.8613314875573777,
+          "infinite": 1.320062742582155
+        },
+        "winners": {
+          "tanstack": "infinite"
+        },
+        "unit": "fps",
+        "better": "higher"
+      },
+      "1m/updates-high-grouped/p95GapMs": {
+        "values": {
+          "tanstack": 1344.0297999999998,
+          "infinite": 1467.5126
+        },
+        "winners": {
+          "tanstack": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-grouped/maxGapMs": {
+        "values": {
+          "tanstack": 1391.195,
+          "infinite": 1535.983
+        },
+        "winners": {
+          "tanstack": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-grouped/blockingMs": {
+        "values": {
+          "tanstack": 5543.197,
+          "infinite": 5745.786000000001
+        },
+        "winners": {
+          "tanstack": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-grouped/layoutMs": {
+        "values": {
+          "tanstack": 2.2300000000000004,
+          "infinite": 1.6250000000000007
+        },
+        "winners": {
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-grouped/styleMs": {
+        "values": {
+          "tanstack": 0,
+          "infinite": 0.13599999999999984
+        },
+        "winners": {
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-grouped/taskMs": {
+        "values": {
+          "tanstack": 5806.174,
+          "infinite": 6062.29
+        },
+        "winners": {
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      }
+    }
+  },
+  {
+    "versions": {
+      "mui": "9.20.0",
+      "ag-grid": "37.0.0",
       "tanstack": "9.3.4",
       "infinite": "12.2.0"
     },
