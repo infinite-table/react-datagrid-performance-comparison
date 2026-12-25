@@ -42,74 +42,74 @@ developers find it.
 
 ## Results
 
-**Infinite Table 12.2.0** vs **MUI X Data Grid 9.20.0** (the free `DataGrid`), **AG Grid React 37.0.0** (Community) and **TanStack Table 9.3.7** (with TanStack Virtual 3.14.26) - measured on 2026-12-22, on GitHub Actions, ubuntu-24.04 (AMD EPYC 9V74 80-Core Processor × 4), in Chrome 136.0.7103.25 (headless). Every value is the median of 5 runs.
+**Infinite Table 12.2.0** vs **MUI X Data Grid 9.20.0** (the free `DataGrid`), **AG Grid React 37.0.0** (Community) and **TanStack Table 9.3.8** (with TanStack Virtual 3.14.26) - measured on 2026-12-25, on GitHub Actions, ubuntu-24.04 (AMD EPYC 7763 64-Core Processor × 4), in Chrome 136.0.7103.25 (headless). Every value is the median of 5 runs.
 
 The absolute numbers depend on the machine - compare the grids, not the milliseconds. In the table under the charts, a difference is only called when the 95% confidence interval excludes "no difference".
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="results/latest/charts/at-a-glance-dark.svg">
-  <img src="results/latest/charts/at-a-glance-light.svg" width="760" alt="At a glance - 1,000,000 rows (lower is better). Mount: first rows painted: MUI X Data Grid 697 ms, AG Grid 614 ms, TanStack Table 327 ms, Infinite Table 498 ms; Sort a string column: MUI X Data Grid 4,179 ms, AG Grid 3,486 ms, TanStack Table 1,390 ms, Infinite Table 1,683 ms; Sort a number column: MUI X Data Grid 2,234 ms, AG Grid 2,888 ms, TanStack Table 1,044 ms, Infinite Table 534 ms.">
+  <img src="results/latest/charts/at-a-glance-light.svg" width="760" alt="At a glance - 1,000,000 rows (lower is better). Mount: first rows painted: MUI X Data Grid 873 ms, AG Grid 752 ms, TanStack Table 362 ms, Infinite Table 630 ms; Sort a string column: MUI X Data Grid 5,606 ms, AG Grid 3,769 ms, TanStack Table 1,587 ms, Infinite Table 2,057 ms; Sort a number column: MUI X Data Grid 2,381 ms, AG Grid 2,939 ms, TanStack Table 1,228 ms, Infinite Table 702 ms.">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="results/latest/charts/mount-dark.svg">
-  <img src="results/latest/charts/mount-light.svg" width="760" alt="Mount time (lower is better). First rows painted, 1M rows: MUI X Data Grid 697 ms, AG Grid 614 ms, TanStack Table 327 ms, Infinite Table 498 ms; Settled (no more DOM changes), 1M rows: MUI X Data Grid 697 ms, AG Grid 717 ms, TanStack Table 327 ms, Infinite Table 498 ms.">
+  <img src="results/latest/charts/mount-light.svg" width="760" alt="Mount time (lower is better). First rows painted, 1M rows: MUI X Data Grid 873 ms, AG Grid 752 ms, TanStack Table 362 ms, Infinite Table 630 ms; Settled (no more DOM changes), 1M rows: MUI X Data Grid 873 ms, AG Grid 844 ms, TanStack Table 362 ms, Infinite Table 630 ms.">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="results/latest/charts/memory-dark.svg">
-  <img src="results/latest/charts/memory-light.svg" width="760" alt="Memory retained by the grid (lower is better). 1M rows: MUI X Data Grid 145 MB, AG Grid 202 MB, TanStack Table 137 MB, Infinite Table 90.8 MB.">
+  <img src="results/latest/charts/memory-light.svg" width="760" alt="Memory retained by the grid (lower is better). 1M rows: MUI X Data Grid 145 MB, AG Grid 202 MB, TanStack Table 137 MB, Infinite Table 90.7 MB.">
 </picture>
 
 The JS heap and the ArrayBuffers the grid adds while it mounts, plus all of the WebAssembly memory of the page - none of these grids uses WebAssembly, but one that does is measured the same way. The report has the three parts.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="results/latest/charts/sort-1m-dark.svg">
-  <img src="results/latest/charts/sort-1m-light.svg" width="760" alt="Sorting 1,000,000 rows: click to rows painted (lower is better). String column, ascending: MUI X Data Grid 4,179 ms, AG Grid 3,486 ms, TanStack Table 1,390 ms, Infinite Table 1,683 ms; String column, descending: MUI X Data Grid 4,375 ms, AG Grid 3,529 ms, TanStack Table 1,454 ms, Infinite Table 681 ms; String column, back to unsorted: MUI X Data Grid 412 ms, AG Grid 154 ms, TanStack Table 13.6 ms, Infinite Table 402 ms; Number column, ascending: MUI X Data Grid 2,234 ms, AG Grid 2,888 ms, TanStack Table 1,044 ms, Infinite Table 534 ms; Number column, descending: MUI X Data Grid 3,249 ms, AG Grid 3,027 ms, TanStack Table 949 ms, Infinite Table 514 ms; Number column, back to unsorted: MUI X Data Grid 434 ms, AG Grid 153 ms, TanStack Table 13.7 ms, Infinite Table 412 ms.">
+  <img src="results/latest/charts/sort-1m-light.svg" width="760" alt="Sorting 1,000,000 rows: click to rows painted (lower is better). String column, ascending: MUI X Data Grid 5,606 ms, AG Grid 3,769 ms, TanStack Table 1,587 ms, Infinite Table 2,057 ms; String column, descending: MUI X Data Grid 5,529 ms, AG Grid 3,705 ms, TanStack Table 1,613 ms, Infinite Table 834 ms; String column, back to unsorted: MUI X Data Grid 520 ms, AG Grid 200 ms, TanStack Table 16.2 ms, Infinite Table 389 ms; Number column, ascending: MUI X Data Grid 2,381 ms, AG Grid 2,939 ms, TanStack Table 1,228 ms, Infinite Table 702 ms; Number column, descending: MUI X Data Grid 3,141 ms, AG Grid 3,004 ms, TanStack Table 1,229 ms, Infinite Table 642 ms; Number column, back to unsorted: MUI X Data Grid 438 ms, AG Grid 192 ms, TanStack Table 15.4 ms, Infinite Table 398 ms.">
 </picture>
 
 The string column is lowercase a-z text, sorted in an `en-US` browser. The grids do not compare strings the same way - see [String sorting](#string-sorting).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="results/latest/charts/scroll-jump-dark.svg">
-  <img src="results/latest/charts/scroll-jump-light.svg" width="760" alt="Jumping to a far-away scroll position (lower is better). 1M rows: MUI X Data Grid 21.7 ms, AG Grid 35.7 ms, TanStack Table 12.1 ms, Infinite Table 34.3 ms.">
+  <img src="results/latest/charts/scroll-jump-light.svg" width="760" alt="Jumping to a far-away scroll position (lower is better). 1M rows: MUI X Data Grid 29.6 ms, AG Grid 43.6 ms, TanStack Table 14.6 ms, Infinite Table 47.2 ms.">
 </picture>
 
 With 1M rows, MUI X Data Grid and TanStack Table (with TanStack Virtual) cannot scroll past row 838,860 - see [Scroll range](#scroll-range).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="results/latest/charts/scroll-frames-dark.svg">
-  <img src="results/latest/charts/scroll-frames-light.svg" width="760" alt="Vertical scrolling: frames fully presented (higher is better). 1M rows: MUI X Data Grid 50.3%, AG Grid 50.1%, TanStack Table 50.3%, Infinite Table 63.6%.">
+  <img src="results/latest/charts/scroll-frames-light.svg" width="760" alt="Vertical scrolling: frames fully presented (higher is better). 1M rows: MUI X Data Grid 49.7%, AG Grid 48.6%, TanStack Table 50.3%, Infinite Table 71.1%.">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="results/latest/charts/scroll-vertical-work-dark.svg">
-  <img src="results/latest/charts/scroll-vertical-work-light.svg" width="760" alt="Vertical scrolling, 1M rows: main-thread work (lower is better). Scripting: MUI X Data Grid 649 ms, AG Grid 881 ms, TanStack Table 375 ms, Infinite Table 781 ms; Layout: MUI X Data Grid 65.3 ms, AG Grid 105 ms, TanStack Table 83.2 ms, Infinite Table 97.7 ms; Style recalculation: MUI X Data Grid 93.6 ms, AG Grid 401 ms, TanStack Table 44.8 ms, Infinite Table 261 ms; All tasks: MUI X Data Grid 1,509 ms, AG Grid 1,844 ms, TanStack Table 900 ms, Infinite Table 1,720 ms.">
+  <img src="results/latest/charts/scroll-vertical-work-light.svg" width="760" alt="Vertical scrolling, 1M rows: main-thread work (lower is better). Scripting: MUI X Data Grid 829 ms, AG Grid 1,125 ms, TanStack Table 468 ms, Infinite Table 1,032 ms; Layout: MUI X Data Grid 83.7 ms, AG Grid 125 ms, TanStack Table 105 ms, Infinite Table 123 ms; Style recalculation: MUI X Data Grid 120 ms, AG Grid 550 ms, TanStack Table 59.3 ms, Infinite Table 371 ms; All tasks: MUI X Data Grid 1,901 ms, AG Grid 2,305 ms, TanStack Table 1,114 ms, Infinite Table 2,211 ms.">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="results/latest/charts/scroll-horizontal-work-dark.svg">
-  <img src="results/latest/charts/scroll-horizontal-work-light.svg" width="760" alt="Horizontal scrolling, 1M rows: main-thread work (lower is better). Scripting: MUI X Data Grid 361 ms, AG Grid 258 ms, TanStack Table 159 ms, Infinite Table 169 ms; Layout: MUI X Data Grid 45.8 ms, AG Grid 67.9 ms, TanStack Table 51.8 ms, Infinite Table 12.1 ms; Style recalculation: MUI X Data Grid 23.1 ms, AG Grid 41.9 ms, TanStack Table 14.3 ms, Infinite Table 51.4 ms; All tasks: MUI X Data Grid 740 ms, AG Grid 763 ms, TanStack Table 420 ms, Infinite Table 509 ms.">
+  <img src="results/latest/charts/scroll-horizontal-work-light.svg" width="760" alt="Horizontal scrolling, 1M rows: main-thread work (lower is better). Scripting: MUI X Data Grid 492 ms, AG Grid 346 ms, TanStack Table 189 ms, Infinite Table 241 ms; Layout: MUI X Data Grid 55.2 ms, AG Grid 84.9 ms, TanStack Table 58.5 ms, Infinite Table 15.5 ms; Style recalculation: MUI X Data Grid 29 ms, AG Grid 55.1 ms, TanStack Table 17.4 ms, Infinite Table 72.2 ms; All tasks: MUI X Data Grid 975 ms, AG Grid 965 ms, TanStack Table 514 ms, Infinite Table 665 ms.">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="results/latest/charts/updates-low-1m-dark.svg">
-  <img src="results/latest/charts/updates-low-1m-light.svg" width="760" alt="Live updates, 1,000,000 rows: update to rows painted (lower is better). Rows as they are: MUI X Data Grid 423 ms, AG Grid 74 ms, TanStack Table 230 ms, Infinite Table 310 ms; Sorted by the salary, which the updates change: MUI X Data Grid 2,444 ms, AG Grid 3,907 ms, TanStack Table 1,237 ms, Infinite Table 515 ms; Filtered on the salary: MUI X Data Grid 646 ms, AG Grid 265 ms, TanStack Table 352 ms, Infinite Table 259 ms; Grouped by department, salaries summed: TanStack Table 819 ms, Infinite Table 1,001 ms.">
+  <img src="results/latest/charts/updates-low-1m-light.svg" width="760" alt="Live updates, 1,000,000 rows: update to rows painted (lower is better). Rows as they are: MUI X Data Grid 529 ms, AG Grid 81.3 ms, TanStack Table 244 ms, Infinite Table 388 ms; Sorted by the salary, which the updates change: MUI X Data Grid 2,799 ms, AG Grid 3,766 ms, TanStack Table 1,359 ms, Infinite Table 583 ms; Filtered on the salary: MUI X Data Grid 769 ms, AG Grid 329 ms, TanStack Table 377 ms, Infinite Table 317 ms; Grouped by department, salaries summed: TanStack Table 805 ms, Infinite Table 1,044 ms.">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="results/latest/charts/updates-high-1m-dark.svg">
-  <img src="results/latest/charts/updates-high-1m-light.svg" width="760" alt="A feed of 50 updates a second, 1,000,000 rows: lag at the end (lower is better). Rows as they are: MUI X Data Grid 1,158 ms, AG Grid 99.5 ms, TanStack Table 283 ms, Infinite Table 414 ms; Sorted by the salary, which the updates change: MUI X Data Grid 3,775 ms, AG Grid 8,036 ms, TanStack Table 1,408 ms, Infinite Table 704 ms; Filtered on the salary: MUI X Data Grid 735 ms, AG Grid 371 ms, TanStack Table 845 ms, Infinite Table 304 ms; Grouped by department, salaries summed: TanStack Table 1,080 ms, Infinite Table 1,419 ms.">
+  <img src="results/latest/charts/updates-high-1m-light.svg" width="760" alt="A feed of 50 updates a second, 1,000,000 rows: lag at the end (lower is better). Rows as they are: MUI X Data Grid 1,115 ms, AG Grid 114 ms, TanStack Table 322 ms, Infinite Table 363 ms; Sorted by the salary, which the updates change: MUI X Data Grid 4,748 ms, AG Grid 7,856 ms, TanStack Table 1,967 ms, Infinite Table 1,030 ms; Filtered on the salary: MUI X Data Grid 802 ms, AG Grid 567 ms, TanStack Table 734 ms, Infinite Table 365 ms; Grouped by department, salaries summed: TanStack Table 1,125 ms, Infinite Table 1,771 ms.">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="results/latest/charts/updates-high-fps-1m-dark.svg">
-  <img src="results/latest/charts/updates-high-fps-1m-light.svg" width="760" alt="A feed of 50 updates a second, 1,000,000 rows: frame rate (higher is better). Rows as they are: MUI X Data Grid 3.96 fps, AG Grid 14.2 fps, TanStack Table 3.76 fps, Infinite Table 4.73 fps; Sorted by the salary, which the updates change: MUI X Data Grid 0.77 fps, AG Grid 0.25 fps, TanStack Table 0.74 fps, Infinite Table 2.6 fps; Filtered on the salary: MUI X Data Grid 2.13 fps, AG Grid 3.69 fps, TanStack Table 2.27 fps, Infinite Table 6.49 fps; Grouped by department, salaries summed: TanStack Table 1.19 fps, Infinite Table 1.59 fps.">
+  <img src="results/latest/charts/updates-high-fps-1m-light.svg" width="760" alt="A feed of 50 updates a second, 1,000,000 rows: frame rate (higher is better). Rows as they are: MUI X Data Grid 3.53 fps, AG Grid 13.1 fps, TanStack Table 3.52 fps, Infinite Table 4.44 fps; Sorted by the salary, which the updates change: MUI X Data Grid 0.69 fps, AG Grid 0.25 fps, TanStack Table 0.67 fps, Infinite Table 2.4 fps; Filtered on the salary: MUI X Data Grid 2.01 fps, AG Grid 3.23 fps, TanStack Table 2.14 fps, Infinite Table 5.73 fps; Grouped by department, salaries summed: TanStack Table 1.18 fps, Infinite Table 1.37 fps.">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="results/latest/charts/updates-high-work-1m-dark.svg">
-  <img src="results/latest/charts/updates-high-work-1m-light.svg" width="760" alt="A feed of 50 updates a second, 1,000,000 rows: main-thread work (lower is better). Rows as they are: MUI X Data Grid 5,148 ms, AG Grid 4,068 ms, TanStack Table 4,273 ms, Infinite Table 4,403 ms; Sorted by the salary, which the updates change: MUI X Data Grid 7,832 ms, AG Grid 12,017 ms, TanStack Table 5,389 ms, Infinite Table 4,686 ms; Filtered on the salary: MUI X Data Grid 4,976 ms, AG Grid 4,352 ms, TanStack Table 4,826 ms, Infinite Table 4,286 ms; Grouped by department, salaries summed: TanStack Table 5,061 ms, Infinite Table 5,413 ms.">
+  <img src="results/latest/charts/updates-high-work-1m-light.svg" width="760" alt="A feed of 50 updates a second, 1,000,000 rows: main-thread work (lower is better). Rows as they are: MUI X Data Grid 5,287 ms, AG Grid 4,090 ms, TanStack Table 4,302 ms, Infinite Table 4,352 ms; Sorted by the salary, which the updates change: MUI X Data Grid 8,786 ms, AG Grid 11,845 ms, TanStack Table 5,948 ms, Infinite Table 5,012 ms; Filtered on the salary: MUI X Data Grid 4,782 ms, AG Grid 4,550 ms, TanStack Table 4,753 ms, Infinite Table 4,351 ms; Grouped by department, salaries summed: TanStack Table 5,106 ms, Infinite Table 5,866 ms.">
 </picture>
 
 <details>
@@ -117,41 +117,41 @@ With 1M rows, MUI X Data Grid and TanStack Table (with TanStack Virtual) cannot 
 
 | | MUI X Data Grid | AG Grid | TanStack Table | Infinite Table | Infinite Table vs each grid |
 |---|---:|---:|---:|---:|---|
-| Mount - First rows painted, 1M rows | 697 ms | 614 ms | 327 ms | 498 ms | vs MUI X Data Grid: **Infinite Table** 29% lower<br>vs AG Grid: **Infinite Table** 19% lower<br>vs TanStack Table: **TanStack Table** 34% lower |
-| Mount - Settled (no more DOM changes), 1M rows | 697 ms | 717 ms | 327 ms | 498 ms | vs MUI X Data Grid: **Infinite Table** 29% lower<br>vs AG Grid: **Infinite Table** 30% lower<br>vs TanStack Table: **TanStack Table** 34% lower |
-| Memory - 1M rows | 145 MB | 202 MB | 137 MB | 90.8 MB | vs MUI X Data Grid: **Infinite Table** 38% lower<br>vs AG Grid: **Infinite Table** 2.23× lower<br>vs TanStack Table: **Infinite Table** 34% lower |
-| Sort, 1M rows - String column, ascending | 4,179 ms | 3,486 ms | 1,390 ms | 1,683 ms | vs MUI X Data Grid: **Infinite Table** 2.48× lower<br>vs AG Grid: **Infinite Table** 2.07× lower<br>vs TanStack Table: **TanStack Table** 17% lower |
-| Sort, 1M rows - String column, descending | 4,375 ms | 3,529 ms | 1,454 ms | 681 ms | vs MUI X Data Grid: **Infinite Table** 6.43× lower<br>vs AG Grid: **Infinite Table** 5.18× lower<br>vs TanStack Table: **Infinite Table** 2.14× lower |
-| Sort, 1M rows - String column, back to unsorted | 412 ms | 154 ms | 13.6 ms | 402 ms | vs MUI X Data Grid: no significant difference<br>vs AG Grid: **AG Grid** 2.61× lower<br>vs TanStack Table: **TanStack Table** 29.5× lower |
-| Sort, 1M rows - Number column, ascending | 2,234 ms | 2,888 ms | 1,044 ms | 534 ms | vs MUI X Data Grid: **Infinite Table** 4.18× lower<br>vs AG Grid: **Infinite Table** 5.41× lower<br>vs TanStack Table: **Infinite Table** 49% lower |
-| Sort, 1M rows - Number column, descending | 3,249 ms | 3,027 ms | 949 ms | 514 ms | vs MUI X Data Grid: **Infinite Table** 6.32× lower<br>vs AG Grid: **Infinite Table** 5.89× lower<br>vs TanStack Table: **Infinite Table** 46% lower |
-| Sort, 1M rows - Number column, back to unsorted | 434 ms | 153 ms | 13.7 ms | 412 ms | vs MUI X Data Grid: no significant difference<br>vs AG Grid: **AG Grid** 2.7× lower<br>vs TanStack Table: **TanStack Table** 30.2× lower |
-| Jump to rows painted - 1M rows | 21.7 ms | 35.7 ms | 12.1 ms | 34.3 ms | vs MUI X Data Grid: **MUI X Data Grid** 37% lower<br>vs AG Grid: no significant difference<br>vs TanStack Table: **TanStack Table** 2.83× lower |
-| Vertical scrolling, frames fully presented - 1M rows | 50.3% | 50.1% | 50.3% | 63.6% | vs MUI X Data Grid: **Infinite Table** 13.3 points higher<br>vs AG Grid: **Infinite Table** 13.4 points higher<br>vs TanStack Table: **Infinite Table** 13.3 points higher |
-| Vertical scrolling, 1M rows, main-thread work - Scripting | 649 ms | 881 ms | 375 ms | 781 ms | vs MUI X Data Grid: **MUI X Data Grid** 17% lower<br>vs AG Grid: **Infinite Table** 11% lower<br>vs TanStack Table: **TanStack Table** 2.09× lower |
-| Vertical scrolling, 1M rows, main-thread work - Layout | 65.3 ms | 105 ms | 83.2 ms | 97.7 ms | vs MUI X Data Grid: **MUI X Data Grid** 33% lower<br>vs AG Grid: no significant difference<br>vs TanStack Table: **TanStack Table** 15% lower |
-| Vertical scrolling, 1M rows, main-thread work - Style recalculation | 93.6 ms | 401 ms | 44.8 ms | 261 ms | vs MUI X Data Grid: **MUI X Data Grid** 2.78× lower<br>vs AG Grid: **Infinite Table** 35% lower<br>vs TanStack Table: **TanStack Table** 5.81× lower |
-| Vertical scrolling, 1M rows, main-thread work - All tasks | 1,509 ms | 1,844 ms | 900 ms | 1,720 ms | vs MUI X Data Grid: **MUI X Data Grid** 12% lower<br>vs AG Grid: no significant difference<br>vs TanStack Table: **TanStack Table** 48% lower |
-| Horizontal scrolling, 1M rows, main-thread work - Scripting | 361 ms | 258 ms | 159 ms | 169 ms | vs MUI X Data Grid: **Infinite Table** 2.14× lower<br>vs AG Grid: **Infinite Table** 35% lower<br>vs TanStack Table: **TanStack Table** 6% lower |
-| Horizontal scrolling, 1M rows, main-thread work - Layout | 45.8 ms | 67.9 ms | 51.8 ms | 12.1 ms | vs MUI X Data Grid: **Infinite Table** 3.77× lower<br>vs AG Grid: **Infinite Table** 5.59× lower<br>vs TanStack Table: **Infinite Table** 4.26× lower |
-| Horizontal scrolling, 1M rows, main-thread work - Style recalculation | 23.1 ms | 41.9 ms | 14.3 ms | 51.4 ms | vs MUI X Data Grid: **MUI X Data Grid** 2.23× lower<br>vs AG Grid: **AG Grid** 18% lower<br>vs TanStack Table: **TanStack Table** 3.58× lower |
-| Horizontal scrolling, 1M rows, main-thread work - All tasks | 740 ms | 763 ms | 420 ms | 509 ms | vs MUI X Data Grid: **Infinite Table** 31% lower<br>vs AG Grid: **Infinite Table** 33% lower<br>vs TanStack Table: **TanStack Table** 18% lower |
-| Live updates, 1M rows - Rows as they are | 423 ms | 74 ms | 230 ms | 310 ms | vs MUI X Data Grid: **Infinite Table** 27% lower<br>vs AG Grid: **AG Grid** 4.19× lower<br>vs TanStack Table: **TanStack Table** 26% lower |
-| Live updates, 1M rows - Sorted by the salary, which the updates change | 2,444 ms | 3,907 ms | 1,237 ms | 515 ms | vs MUI X Data Grid: **Infinite Table** 4.75× lower<br>vs AG Grid: **Infinite Table** 7.59× lower<br>vs TanStack Table: **Infinite Table** 2.4× lower |
-| Live updates, 1M rows - Filtered on the salary | 646 ms | 265 ms | 352 ms | 259 ms | vs MUI X Data Grid: **Infinite Table** 2.49× lower<br>vs AG Grid: no significant difference<br>vs TanStack Table: **Infinite Table** 26% lower |
-| Live updates, 1M rows - Grouped by department, salaries summed | – | – | 819 ms | 1,001 ms | vs TanStack Table: **TanStack Table** 18% lower |
-| A feed of 50 updates a second, 1M rows, lag at the end - Rows as they are | 1,158 ms | 99.5 ms | 283 ms | 414 ms | vs MUI X Data Grid: **Infinite Table** 2.8× lower<br>vs AG Grid: **AG Grid** 4.16× lower<br>vs TanStack Table: no significant difference |
-| A feed of 50 updates a second, 1M rows, lag at the end - Sorted by the salary, which the updates change | 3,775 ms | 8,036 ms | 1,408 ms | 704 ms | vs MUI X Data Grid: **Infinite Table** 5.36× lower<br>vs AG Grid: **Infinite Table** 11.4× lower<br>vs TanStack Table: **Infinite Table** 50% lower |
-| A feed of 50 updates a second, 1M rows, lag at the end - Filtered on the salary | 735 ms | 371 ms | 845 ms | 304 ms | vs MUI X Data Grid: **Infinite Table** 2.42× lower<br>vs AG Grid: **Infinite Table** 18% lower<br>vs TanStack Table: **Infinite Table** 2.78× lower |
-| A feed of 50 updates a second, 1M rows, lag at the end - Grouped by department, salaries summed | – | – | 1,080 ms | 1,419 ms | vs TanStack Table: no significant difference |
-| A feed of 50 updates a second, 1M rows, frame rate - Rows as they are | 3.96 fps | 14.2 fps | 3.76 fps | 4.73 fps | vs MUI X Data Grid: **Infinite Table** 19% higher<br>vs AG Grid: **AG Grid** 3.01× higher<br>vs TanStack Table: **Infinite Table** 26% higher |
-| A feed of 50 updates a second, 1M rows, frame rate - Sorted by the salary, which the updates change | 0.77 fps | 0.25 fps | 0.74 fps | 2.6 fps | vs MUI X Data Grid: **Infinite Table** 3.36× higher<br>vs AG Grid: **Infinite Table** 10.4× higher<br>vs TanStack Table: **Infinite Table** 3.49× higher |
-| A feed of 50 updates a second, 1M rows, frame rate - Filtered on the salary | 2.13 fps | 3.69 fps | 2.27 fps | 6.49 fps | vs MUI X Data Grid: **Infinite Table** 3.04× higher<br>vs AG Grid: **Infinite Table** 76% higher<br>vs TanStack Table: **Infinite Table** 2.86× higher |
-| A feed of 50 updates a second, 1M rows, frame rate - Grouped by department, salaries summed | – | – | 1.19 fps | 1.59 fps | vs TanStack Table: **Infinite Table** 34% higher |
-| A feed of 50 updates a second, 1M rows, main-thread work - Rows as they are | 5,148 ms | 4,068 ms | 4,273 ms | 4,403 ms | vs MUI X Data Grid: **Infinite Table** 14% lower<br>vs AG Grid: **AG Grid** 8% lower<br>vs TanStack Table: no significant difference |
-| A feed of 50 updates a second, 1M rows, main-thread work - Sorted by the salary, which the updates change | 7,832 ms | 12,017 ms | 5,389 ms | 4,686 ms | vs MUI X Data Grid: **Infinite Table** 40% lower<br>vs AG Grid: **Infinite Table** 2.56× lower<br>vs TanStack Table: **Infinite Table** 13% lower |
-| A feed of 50 updates a second, 1M rows, main-thread work - Filtered on the salary | 4,976 ms | 4,352 ms | 4,826 ms | 4,286 ms | vs MUI X Data Grid: **Infinite Table** 14% lower<br>vs AG Grid: **Infinite Table** 2% lower<br>vs TanStack Table: **Infinite Table** 11% lower |
-| A feed of 50 updates a second, 1M rows, main-thread work - Grouped by department, salaries summed | – | – | 5,061 ms | 5,413 ms | vs TanStack Table: **TanStack Table** 7% lower |
+| Mount - First rows painted, 1M rows | 873 ms | 752 ms | 362 ms | 630 ms | vs MUI X Data Grid: **Infinite Table** 28% lower<br>vs AG Grid: **Infinite Table** 16% lower<br>vs TanStack Table: **TanStack Table** 43% lower |
+| Mount - Settled (no more DOM changes), 1M rows | 873 ms | 844 ms | 362 ms | 630 ms | vs MUI X Data Grid: **Infinite Table** 28% lower<br>vs AG Grid: **Infinite Table** 25% lower<br>vs TanStack Table: **TanStack Table** 43% lower |
+| Memory - 1M rows | 145 MB | 202 MB | 137 MB | 90.7 MB | vs MUI X Data Grid: **Infinite Table** 38% lower<br>vs AG Grid: **Infinite Table** 2.23× lower<br>vs TanStack Table: **Infinite Table** 34% lower |
+| Sort, 1M rows - String column, ascending | 5,606 ms | 3,769 ms | 1,587 ms | 2,057 ms | vs MUI X Data Grid: **Infinite Table** 2.72× lower<br>vs AG Grid: **Infinite Table** 45% lower<br>vs TanStack Table: **TanStack Table** 23% lower |
+| Sort, 1M rows - String column, descending | 5,529 ms | 3,705 ms | 1,613 ms | 834 ms | vs MUI X Data Grid: **Infinite Table** 6.63× lower<br>vs AG Grid: **Infinite Table** 4.44× lower<br>vs TanStack Table: **Infinite Table** 48% lower |
+| Sort, 1M rows - String column, back to unsorted | 520 ms | 200 ms | 16.2 ms | 389 ms | vs MUI X Data Grid: no significant difference<br>vs AG Grid: **AG Grid** 49% lower<br>vs TanStack Table: **TanStack Table** 24.1× lower |
+| Sort, 1M rows - Number column, ascending | 2,381 ms | 2,939 ms | 1,228 ms | 702 ms | vs MUI X Data Grid: **Infinite Table** 3.39× lower<br>vs AG Grid: **Infinite Table** 4.19× lower<br>vs TanStack Table: **Infinite Table** 43% lower |
+| Sort, 1M rows - Number column, descending | 3,141 ms | 3,004 ms | 1,229 ms | 642 ms | vs MUI X Data Grid: **Infinite Table** 4.89× lower<br>vs AG Grid: **Infinite Table** 4.68× lower<br>vs TanStack Table: **Infinite Table** 48% lower |
+| Sort, 1M rows - Number column, back to unsorted | 438 ms | 192 ms | 15.4 ms | 398 ms | vs MUI X Data Grid: no significant difference<br>vs AG Grid: **AG Grid** 2.07× lower<br>vs TanStack Table: **TanStack Table** 25.9× lower |
+| Jump to rows painted - 1M rows | 29.6 ms | 43.6 ms | 14.6 ms | 47.2 ms | vs MUI X Data Grid: **MUI X Data Grid** 37% lower<br>vs AG Grid: **AG Grid** 8% lower<br>vs TanStack Table: **TanStack Table** 3.23× lower |
+| Vertical scrolling, frames fully presented - 1M rows | 49.7% | 48.6% | 50.3% | 71.1% | vs MUI X Data Grid: **Infinite Table** 21.4 points higher<br>vs AG Grid: **Infinite Table** 22.6 points higher<br>vs TanStack Table: **Infinite Table** 20.9 points higher |
+| Vertical scrolling, 1M rows, main-thread work - Scripting | 829 ms | 1,125 ms | 468 ms | 1,032 ms | vs MUI X Data Grid: **MUI X Data Grid** 20% lower<br>vs AG Grid: **Infinite Table** 8% lower<br>vs TanStack Table: **TanStack Table** 2.21× lower |
+| Vertical scrolling, 1M rows, main-thread work - Layout | 83.7 ms | 125 ms | 105 ms | 123 ms | vs MUI X Data Grid: **MUI X Data Grid** 32% lower<br>vs AG Grid: no significant difference<br>vs TanStack Table: **TanStack Table** 14% lower |
+| Vertical scrolling, 1M rows, main-thread work - Style recalculation | 120 ms | 550 ms | 59.3 ms | 371 ms | vs MUI X Data Grid: **MUI X Data Grid** 3.09× lower<br>vs AG Grid: **Infinite Table** 32% lower<br>vs TanStack Table: **TanStack Table** 6.26× lower |
+| Vertical scrolling, 1M rows, main-thread work - All tasks | 1,901 ms | 2,305 ms | 1,114 ms | 2,211 ms | vs MUI X Data Grid: **MUI X Data Grid** 14% lower<br>vs AG Grid: no significant difference<br>vs TanStack Table: **TanStack Table** 50% lower |
+| Horizontal scrolling, 1M rows, main-thread work - Scripting | 492 ms | 346 ms | 189 ms | 241 ms | vs MUI X Data Grid: **Infinite Table** 2.04× lower<br>vs AG Grid: **Infinite Table** 30% lower<br>vs TanStack Table: **TanStack Table** 22% lower |
+| Horizontal scrolling, 1M rows, main-thread work - Layout | 55.2 ms | 84.9 ms | 58.5 ms | 15.5 ms | vs MUI X Data Grid: **Infinite Table** 3.56× lower<br>vs AG Grid: **Infinite Table** 5.47× lower<br>vs TanStack Table: **Infinite Table** 3.77× lower |
+| Horizontal scrolling, 1M rows, main-thread work - Style recalculation | 29 ms | 55.1 ms | 17.4 ms | 72.2 ms | vs MUI X Data Grid: **MUI X Data Grid** 2.49× lower<br>vs AG Grid: **AG Grid** 24% lower<br>vs TanStack Table: **TanStack Table** 4.16× lower |
+| Horizontal scrolling, 1M rows, main-thread work - All tasks | 975 ms | 965 ms | 514 ms | 665 ms | vs MUI X Data Grid: **Infinite Table** 32% lower<br>vs AG Grid: **Infinite Table** 31% lower<br>vs TanStack Table: **TanStack Table** 23% lower |
+| Live updates, 1M rows - Rows as they are | 529 ms | 81.3 ms | 244 ms | 388 ms | vs MUI X Data Grid: **Infinite Table** 27% lower<br>vs AG Grid: **AG Grid** 4.77× lower<br>vs TanStack Table: **TanStack Table** 37% lower |
+| Live updates, 1M rows - Sorted by the salary, which the updates change | 2,799 ms | 3,766 ms | 1,359 ms | 583 ms | vs MUI X Data Grid: **Infinite Table** 4.8× lower<br>vs AG Grid: **Infinite Table** 6.45× lower<br>vs TanStack Table: **Infinite Table** 2.33× lower |
+| Live updates, 1M rows - Filtered on the salary | 769 ms | 329 ms | 377 ms | 317 ms | vs MUI X Data Grid: **Infinite Table** 2.43× lower<br>vs AG Grid: no significant difference<br>vs TanStack Table: **Infinite Table** 16% lower |
+| Live updates, 1M rows - Grouped by department, salaries summed | – | – | 805 ms | 1,044 ms | vs TanStack Table: **TanStack Table** 23% lower |
+| A feed of 50 updates a second, 1M rows, lag at the end - Rows as they are | 1,115 ms | 114 ms | 322 ms | 363 ms | vs MUI X Data Grid: **Infinite Table** 3.07× lower<br>vs AG Grid: **AG Grid** 3.17× lower<br>vs TanStack Table: no significant difference |
+| A feed of 50 updates a second, 1M rows, lag at the end - Sorted by the salary, which the updates change | 4,748 ms | 7,856 ms | 1,967 ms | 1,030 ms | vs MUI X Data Grid: **Infinite Table** 4.61× lower<br>vs AG Grid: **Infinite Table** 7.63× lower<br>vs TanStack Table: **Infinite Table** 48% lower |
+| A feed of 50 updates a second, 1M rows, lag at the end - Filtered on the salary | 802 ms | 567 ms | 734 ms | 365 ms | vs MUI X Data Grid: **Infinite Table** 2.2× lower<br>vs AG Grid: no significant difference<br>vs TanStack Table: **Infinite Table** 2.01× lower |
+| A feed of 50 updates a second, 1M rows, lag at the end - Grouped by department, salaries summed | – | – | 1,125 ms | 1,771 ms | vs TanStack Table: **TanStack Table** 36% lower |
+| A feed of 50 updates a second, 1M rows, frame rate - Rows as they are | 3.53 fps | 13.1 fps | 3.52 fps | 4.44 fps | vs MUI X Data Grid: **Infinite Table** 26% higher<br>vs AG Grid: **AG Grid** 2.94× higher<br>vs TanStack Table: **Infinite Table** 26% higher |
+| A feed of 50 updates a second, 1M rows, frame rate - Sorted by the salary, which the updates change | 0.69 fps | 0.25 fps | 0.67 fps | 2.4 fps | vs MUI X Data Grid: **Infinite Table** 3.48× higher<br>vs AG Grid: **Infinite Table** 9.45× higher<br>vs TanStack Table: **Infinite Table** 3.56× higher |
+| A feed of 50 updates a second, 1M rows, frame rate - Filtered on the salary | 2.01 fps | 3.23 fps | 2.14 fps | 5.73 fps | vs MUI X Data Grid: **Infinite Table** 2.85× higher<br>vs AG Grid: **Infinite Table** 77% higher<br>vs TanStack Table: **Infinite Table** 2.68× higher |
+| A feed of 50 updates a second, 1M rows, frame rate - Grouped by department, salaries summed | – | – | 1.18 fps | 1.37 fps | vs TanStack Table: **Infinite Table** 16% higher |
+| A feed of 50 updates a second, 1M rows, main-thread work - Rows as they are | 5,287 ms | 4,090 ms | 4,302 ms | 4,352 ms | vs MUI X Data Grid: **Infinite Table** 18% lower<br>vs AG Grid: **AG Grid** 6% lower<br>vs TanStack Table: no significant difference |
+| A feed of 50 updates a second, 1M rows, main-thread work - Sorted by the salary, which the updates change | 8,786 ms | 11,845 ms | 5,948 ms | 5,012 ms | vs MUI X Data Grid: **Infinite Table** 43% lower<br>vs AG Grid: **Infinite Table** 2.36× lower<br>vs TanStack Table: **Infinite Table** 16% lower |
+| A feed of 50 updates a second, 1M rows, main-thread work - Filtered on the salary | 4,782 ms | 4,550 ms | 4,753 ms | 4,351 ms | vs MUI X Data Grid: **Infinite Table** 9% lower<br>vs AG Grid: no significant difference<br>vs TanStack Table: **Infinite Table** 8% lower |
+| A feed of 50 updates a second, 1M rows, main-thread work - Grouped by department, salaries summed | – | – | 5,106 ms | 5,866 ms | vs TanStack Table: **TanStack Table** 13% lower |
 
 </details>
 
@@ -163,6 +163,10 @@ Every set of versions measured so far, newest first, with a row for each grid. A
 
 | Run | Grid | Mount 1M | Memory 1M | Vertical scroll work 1M | Horizontal scroll work 1M | Update sorted 1M | Feed lag sorted 1M |
 |---|---|---:|---:|---:|---:|---:|---:|
+| 2026-12-25<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 7763 64-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-12.2.0_mui-9.20.0_ag-grid-37.0.0_tanstack-9.3.8) | Infinite Table 12.2.0 | 630 | 90.7 | 2,211 | 665 | 583 | 1,030 |
+|  | MUI X Data Grid 9.20.0 | 873 | 145 | 1,901 | 975 | 2,799 | 4,748 |
+|  | AG Grid 37.0.0 | 752 | 202 | 2,305 | 965 | 3,766 | 7,856 |
+|  | TanStack Table 9.3.8 | 362 | 137 | 1,114 | 514 | 1,359 | 1,967 |
 | 2026-12-22<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-12.2.0_mui-9.20.0_ag-grid-37.0.0_tanstack-9.3.7) | Infinite Table 12.2.0 | 498 | 90.8 | 1,720 | 509 | 515 | 704 |
 |  | MUI X Data Grid 9.20.0 | 697 | 145 | 1,509 | 740 | 2,444 | 3,775 |
 |  | AG Grid 37.0.0 | 614 | 202 | 1,844 | 763 | 3,907 | 8,036 |
@@ -252,6 +256,10 @@ The same runs: the three clicks on the header of a string column and of a number
 
 | Run | Grid | String asc | String desc | String unsort | Number asc | Number desc | Number unsort |
 |---|---|---:|---:|---:|---:|---:|---:|
+| 2026-12-25<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 7763 64-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-12.2.0_mui-9.20.0_ag-grid-37.0.0_tanstack-9.3.8) | Infinite Table 12.2.0 | 2,057 | 834 | 389 | 702 | 642 | 398 |
+|  | MUI X Data Grid 9.20.0 | 5,606 | 5,529 | 520 | 2,381 | 3,141 | 438 |
+|  | AG Grid 37.0.0 | 3,769 | 3,705 | 200 | 2,939 | 3,004 | 192 |
+|  | TanStack Table 9.3.8 | 1,587 | 1,613 | 16.2 | 1,228 | 1,229 | 15.4 |
 | 2026-12-22<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 4<br>[branch](https://github.com/infinite-table/datagrid-performance-comparison/tree/versions/infinite-12.2.0_mui-9.20.0_ag-grid-37.0.0_tanstack-9.3.7) | Infinite Table 12.2.0 | 1,683 | 681 | 402 | 534 | 514 | 412 |
 |  | MUI X Data Grid 9.20.0 | 4,179 | 4,375 | 412 | 2,234 | 3,249 | 434 |
 |  | AG Grid 37.0.0 | 3,486 | 3,529 | 154 | 2,888 | 3,027 | 153 |

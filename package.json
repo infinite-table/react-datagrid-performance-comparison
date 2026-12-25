@@ -22,7 +22,7 @@
     "@infinite-table/infinite-react": "12.2.0",
     "@mui/material": "9.5.0",
     "@mui/x-data-grid": "9.20.0",
-    "@tanstack/react-table": "9.3.7",
+    "@tanstack/react-table": "9.3.8",
     "@tanstack/react-virtual": "3.14.26",
     "ag-grid-community": "37.0.0",
     "ag-grid-react": "37.0.0",
