@@ -18,6 +18,7 @@ import {
   BENCH_SORT_FIELD,
   BenchView,
   applyBenchUpdates,
+  benchCodeValueGetter,
 } from './updates';
 
 declare const __MUI_X_DATA_GRID_VERSION__: string;
@@ -34,6 +35,12 @@ const columns: GridColDef<BenchRow>[] = BENCH_COLUMNS.map((c) => ({
     ? { type: 'number' as const, valueFormatter: rawValue }
     : null),
 }));
+
+const valueGetterColumns: GridColDef<BenchRow>[] = columns.map((c) =>
+  c.field === 'code'
+    ? { ...c, valueGetter: (_value, row) => benchCodeValueGetter(row) }
+    : c,
+);
 
 const root = () =>
   document.querySelector<HTMLElement>(
@@ -169,7 +176,7 @@ function Mui({ data, view, onUpdater }: BenchGridProps) {
     <div style={style}>
       <DataGrid<BenchRow>
         rows={rows}
-        columns={columns}
+        columns={view === 'value-getter' ? valueGetterColumns : columns}
         rowHeight={BENCH_ROW_HEIGHT}
         columnHeaderHeight={BENCH_HEADER_HEIGHT}
         initialState={initialStates[view]}

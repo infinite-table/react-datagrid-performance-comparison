@@ -92,10 +92,10 @@ function hasOpenFailureIssue(title) {
   return titles.split('\n').includes(title);
 }
 
-const infinite = await resolve(
-  '@infinite-table/infinite-react',
-  process.env.INFINITE,
-);
+const infiniteRef = (process.env.INFINITE_REF || '').trim();
+const infinite = infiniteRef
+  ? infiniteRef
+  : await resolve('@infinite-table/infinite-react', process.env.INFINITE);
 const agGrid = await resolve('ag-grid-react', process.env.AG_GRID);
 const mui = await resolve('@mui/x-data-grid', process.env.MUI);
 const tanstack = await resolve('@tanstack/react-table', process.env.TANSTACK);
@@ -130,6 +130,7 @@ if (!(await published('ag-grid-community', agGrid))) {
 // only the newest versions go to results/latest on master; older ones get
 // their branch and their rows in the history table
 const newest =
+  !infiniteRef &&
   compare(infinite, current.infinite) >= 0 &&
   compare(agGrid, current.agGrid) >= 0 &&
   compare(mui, current.mui) >= 0 &&

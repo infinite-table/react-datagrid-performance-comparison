@@ -23,6 +23,9 @@ on:
       infinite_version:
         description: '@infinite-table/infinite-react version'
         default: latest
+      infinite_ref:
+        description: 'Build @infinite-table/infinite-react from this infinite-table/infinite-react branch or commit (forces publish=false)'
+        default: ''
       ag_grid_version:
         description: 'ag-grid-react + ag-grid-community version'
         default: latest
@@ -78,6 +81,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           INFINITE: ${{ inputs.infinite_version || github.event.client_payload.infinite_version }}
+          INFINITE_REF: ${{ inputs.infinite_ref }}
           AG_GRID: ${{ inputs.ag_grid_version || github.event.client_payload.ag_grid_version }}
           MUI: ${{ inputs.mui_version || github.event.client_payload.mui_version }}
           TANSTACK: ${{ inputs.tanstack_version || github.event.client_payload.tanstack_version }}
@@ -92,12 +96,13 @@ jobs:
     timeout-minutes: 360
     env:
       INFINITE: ${{ needs.check.outputs.infinite }}
+      INFINITE_REF: ${{ inputs.infinite_ref }}
       AG_GRID: ${{ needs.check.outputs.ag_grid }}
       MUI: ${{ needs.check.outputs.mui }}
       TANSTACK: ${{ needs.check.outputs.tanstack }}
       BRANCH: ${{ needs.check.outputs.branch }}
       TITLE: ${{ needs.check.outputs.title }}
-      PUBLISH: ${{ github.event_name != 'workflow_dispatch' || inputs.publish }}
+      PUBLISH: ${{ inputs.infinite_ref == '' && (github.event_name != 'workflow_dispatch' || inputs.publish) }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -105,16 +110,55 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Checkout infinite-react (${{ inputs.infinite_ref }})
+        if: inputs.infinite_ref != ''
+        uses: actions/checkout@v5
+        with:
+          repository: infinite-table/infinite-react
+          ref: ${{ inputs.infinite_ref }}
+          path: _infinite-react
+
+      - name: Build @infinite-table/infinite-react from ${{ inputs.infinite_ref }}
+        if: inputs.infinite_ref != ''
+        timeout-minutes: 15
+        run: |
+          PNPM_VER=$(node -p "require('./_infinite-react/package.json').packageManager.split('@')[1]")
+          npm install -g "pnpm@$PNPM_VER"
+          pnpm --dir _infinite-react install --frozen-lockfile --ignore-scripts
+          pnpm --dir _infinite-react/source install --frozen-lockfile
+          pnpm --dir _infinite-react run build:react
+          SHA=$(git -C _infinite-react rev-parse --short HEAD)
+          node -e "
+            const fs = require('fs');
+            const p = '_infinite-react/source/dist/package.json';
+            const pkg = JSON.parse(fs.readFileSync(p, 'utf8'));
+            pkg.version = pkg.version.split('-')[0] + '-ref.' + process.argv[1];
+            fs.writeFileSync(p, JSON.stringify(pkg, null, 2) + '\n');
+          " "$SHA"
+          TGZ=$(cd _infinite-react/source/dist && npm pack --silent)
+          mv "_infinite-react/source/dist/$TGZ" ./infinite-local.tgz
+          rm -rf _infinite-react
+
       - name: Install
         timeout-minutes: 15
         run: |
           npm ci
-          npm install --save-exact \
-            "@infinite-table/infinite-react@$INFINITE" \
-            "ag-grid-community@$AG_GRID" \
-            "ag-grid-react@$AG_GRID" \
-            "@mui/x-data-grid@$MUI" \
-            "@tanstack/react-table@$TANSTACK"
+          if [ -n "$INFINITE_REF" ]; then
+            npm install --save-exact \
+              "ag-grid-community@$AG_GRID" \
+              "ag-grid-react@$AG_GRID" \
+              "@mui/x-data-grid@$MUI" \
+              "@tanstack/react-table@$TANSTACK"
+            npm install --no-save ./infinite-local.tgz
+            rm -f ./infinite-local.tgz
+          else
+            npm install --save-exact \
+              "@infinite-table/infinite-react@$INFINITE" \
+              "ag-grid-community@$AG_GRID" \
+              "ag-grid-react@$AG_GRID" \
+              "@mui/x-data-grid@$MUI" \
+              "@tanstack/react-table@$TANSTACK"
+          fi
           npx playwright install chromium
 
       # Chromium's apt packages. The runner image already has its libraries
