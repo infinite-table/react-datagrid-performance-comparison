@@ -26,6 +26,7 @@ import {
   BENCH_SORT_DIR,
   BENCH_SORT_FIELD,
   BenchView,
+  benchCodeValueGetter,
 } from './updates';
 
 declare const __AG_GRID_VERSION__: string;
@@ -44,6 +45,19 @@ const columnDefs: ColDef<BenchRow>[] = BENCH_COLUMNS.map((c) => ({
 // have no filter by default)
 const filteredColumnDefs: ColDef<BenchRow>[] = columnDefs.map((c) =>
   c.field === BENCH_FILTER_FIELD ? { ...c, filter: 'agNumberColumnFilter' } : c,
+);
+
+const valueGetterColumnDefs: ColDef<BenchRow>[] = columnDefs.map((c) =>
+  c.field === 'code'
+    ? {
+        colId: 'code',
+        headerName: c.headerName,
+        cellDataType: c.cellDataType,
+        width: c.width,
+        sortable: true,
+        valueGetter: ({ data }) => (data ? benchCodeValueGetter(data) : ''),
+      }
+    : c,
 );
 
 const getRowId = (params: GetRowIdParams<BenchRow>) => String(params.data.id);
@@ -160,7 +174,13 @@ function AgGrid({ data, view, onUpdater }: BenchGridProps) {
         initialState={initialStates[view]}
         onGridReady={onGridReady}
         rowData={data}
-        columnDefs={view === 'filtered' ? filteredColumnDefs : columnDefs}
+        columnDefs={
+          view === 'filtered'
+            ? filteredColumnDefs
+            : view === 'value-getter'
+            ? valueGetterColumnDefs
+            : columnDefs
+        }
         getRowId={getRowId}
         rowHeight={BENCH_ROW_HEIGHT}
         headerHeight={BENCH_HEADER_HEIGHT}

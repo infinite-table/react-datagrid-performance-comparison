@@ -13,6 +13,8 @@
     "benchmark:build": "next build",
     "benchmark:run": "playwright test",
     "benchmark:serve": "next start",
+    "use:infinite-ref": "node scripts/use-infinite-ref.mjs",
+    "compare": "node scripts/compare-results.mjs",
     "results": "node --no-warnings scripts/update-results.ts",
     "typecheck": "tsc --noEmit"
   },
